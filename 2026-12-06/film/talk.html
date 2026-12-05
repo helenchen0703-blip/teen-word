@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>撒该之后 · 聊一聊</title>
+<style>
+:root{--pink:#ff48b0;--blue:#0078bf;--yellow:#ffe800;--green:#00a95c;--navy:#2c2c54;--orange:#ff6c2f;--paper:#f4ecd8;--white:#fffaf0;--u:16px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1d1b33;overflow:hidden;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--navy)}
+#wrap{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:50% 50%;overflow:hidden;background:var(--paper)}
+#stage{position:absolute;inset:0 0 calc(var(--u)*4.4) 0}
+/* riso 背景：网点 + 颗粒 */
+.dots{position:absolute;inset:0;pointer-events:none}
+.dots.a{background:radial-gradient(circle,var(--yellow) 32%,transparent 34%) 0 0/calc(var(--u)*.9) calc(var(--u)*.9);opacity:.55;-webkit-mask:radial-gradient(ellipse at 88% 12%,#000 0,transparent 42%);mask:radial-gradient(ellipse at 88% 12%,#000 0,transparent 42%)}
+.dots.b{background:radial-gradient(circle,var(--pink) 30%,transparent 33%) 0 0/calc(var(--u)*.7) calc(var(--u)*.7);opacity:.35;-webkit-mask:radial-gradient(ellipse at 6% 96%,#000 0,transparent 38%);mask:radial-gradient(ellipse at 6% 96%,#000 0,transparent 38%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .17 0 0 0 0 .33 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.slide{position:absolute;inset:0;padding:calc(var(--u)*4) calc(var(--u)*7) calc(var(--u)*2.5);display:none;flex-direction:column;gap:calc(var(--u)*1.8)}
+.slide.on{display:flex;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(calc(var(--u)*1.5))}to{opacity:1;transform:none}}
+.tag{align-self:flex-start;font-size:calc(var(--u)*1.25);font-weight:800;letter-spacing:.08em;background:var(--navy);color:var(--yellow);padding:calc(var(--u)*.45) calc(var(--u)*1.1);border-radius:99px}
+h1,h2{margin:0;font-weight:900;line-height:1.22;text-wrap:balance;position:relative}
+h1{font-size:calc(var(--u)*6.6)}
+h2{font-size:calc(var(--u)*4.6)}
+.riso{text-shadow:calc(var(--u)*.35) calc(var(--u)*.25) 0 rgba(255,72,176,.55),calc(var(--u)*-.25) calc(var(--u)*-.15) 0 rgba(0,120,191,.45)}
+.sub{font-size:calc(var(--u)*2.3);line-height:1.55;font-weight:600;max-width:calc(var(--u)*78)}
+.sub b{background:linear-gradient(transparent 58%,rgba(255,232,0,.85) 58%)}
+.small{font-size:calc(var(--u)*1.7);opacity:.75;font-weight:600}
+.step{opacity:0;transform:translateY(calc(var(--u)*1));transition:opacity .45s,transform .45s}
+.step.show{opacity:1;transform:none}
+.card{background:var(--white);border:calc(var(--u)*.25) solid var(--navy);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.6) calc(var(--u)*2);box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--c,var(--pink))}
+.quote{font-size:calc(var(--u)*2.6);font-weight:800;line-height:1.5}
+/* 投票 */
+.votes{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.6)}
+.v{position:relative;min-width:calc(var(--u)*14);font:inherit;font-size:calc(var(--u)*2.4);font-weight:800;color:var(--navy);background:var(--white);border:calc(var(--u)*.25) solid var(--navy);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.2) calc(var(--u)*5.2) calc(var(--u)*1.2) calc(var(--u)*2);box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--c,var(--blue));cursor:pointer;text-align:left;transition:transform .12s}
+.v:active{transform:translate(calc(var(--u)*.3),calc(var(--u)*.3))}
+.v i{position:absolute;right:calc(var(--u)*1.2);top:50%;transform:translateY(-50%);font-style:normal;min-width:calc(var(--u)*3);height:calc(var(--u)*3);border-radius:99px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;font-size:calc(var(--u)*1.8)}
+.v i.z{opacity:.25}
+.hint{font-size:calc(var(--u)*1.25);opacity:.55;font-weight:600}
+/* 菜单 */
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*2)}
+.mc{position:relative;font:inherit;text-align:left;cursor:pointer;background:var(--white);border:calc(var(--u)*.25) solid var(--navy);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.8) calc(var(--u)*2);box-shadow:calc(var(--u)*.7) calc(var(--u)*.7) 0 var(--c);color:var(--navy);min-height:calc(var(--u)*17);display:flex;flex-direction:column;gap:calc(var(--u)*.8);transition:transform .15s}
+.mc:hover{transform:translate(calc(var(--u)*-.2),calc(var(--u)*-.3))}
+.mc .n{font-size:calc(var(--u)*1.4);font-weight:900;color:var(--c);letter-spacing:.06em}
+.mc .t{font-size:calc(var(--u)*2.8);font-weight:900;line-height:1.25}
+.mc .d{font-size:calc(var(--u)*1.55);font-weight:600;opacity:.7;line-height:1.45}
+.mc.done::after{content:"聊过 ✓";position:absolute;right:calc(var(--u)*1.2);top:calc(var(--u)*1.1);font-size:calc(var(--u)*1.3);font-weight:800;background:var(--green);color:#fff;padding:calc(var(--u)*.2) calc(var(--u)*.8);border-radius:99px}
+.mc.next{background:var(--navy);color:var(--yellow);--c:var(--yellow)}
+.mc.next .d{opacity:.85}
+/* 便利贴 */
+.notes{display:flex;gap:calc(var(--u)*4);align-items:center}
+.pn{width:calc(var(--u)*30);min-height:calc(var(--u)*22);padding:calc(var(--u)*2.4);font-size:calc(var(--u)*2.8);font-weight:900;line-height:1.4;box-shadow:calc(var(--u)*.6) calc(var(--u)*.8) 0 rgba(44,44,84,.25);display:flex;flex-direction:column;justify-content:space-between}
+.pn small{font-size:calc(var(--u)*1.6);font-weight:600;opacity:.7}
+.timer{font:inherit;cursor:pointer;margin-left:auto;width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%;border:calc(var(--u)*.3) solid var(--navy);background:conic-gradient(var(--pink) var(--p,0%),var(--white) 0);display:grid;place-items:center;color:var(--navy);position:relative}
+.timer span{position:absolute;inset:calc(var(--u)*1.6);border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:calc(var(--u)*5);font-weight:900;font-variant-numeric:tabular-nums}
+.timer em{position:absolute;bottom:calc(var(--u)*-3.4);font-style:normal;font-size:calc(var(--u)*1.4);font-weight:700;opacity:.6;white-space:nowrap}
+/* 封面 */
+.cover{justify-content:center}
+.cover h1{font-size:calc(var(--u)*9)}
+.zname{display:inline-block;background:var(--yellow);padding:0 calc(var(--u)*1);transform:rotate(-2deg)}
+/* 老师提示 */
+#tips{position:absolute;right:calc(var(--u)*1.5);bottom:calc(var(--u)*5.6);width:calc(var(--u)*40);max-height:calc(100% - var(--u)*8);overflow:auto;background:var(--navy);color:var(--white);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.6) calc(var(--u)*2);font-size:calc(var(--u)*1.45);line-height:1.6;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.35);z-index:5}
+#tips h4{margin:0 0 calc(var(--u)*.6);color:var(--yellow);font-size:calc(var(--u)*1.5)}
+#tips ul{margin:0 0 calc(var(--u)*1.2);padding-left:calc(var(--u)*2)}
+#tips p{margin:0 0 calc(var(--u)*.8)}
+/* 底栏 */
+#bar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*4.4);background:var(--navy);display:flex;align-items:center;gap:calc(var(--u)*1);padding:0 calc(var(--u)*1.5);color:var(--white)}
+#bar button{font:inherit;font-size:calc(var(--u)*1.4);font-weight:700;color:var(--white);background:transparent;border:calc(var(--u)*.15) solid rgba(255,250,240,.35);border-radius:99px;padding:calc(var(--u)*.45) calc(var(--u)*1.3);cursor:pointer}
+#bar button:hover{background:rgba(255,250,240,.12)}
+#dots{display:flex;gap:calc(var(--u)*.6);margin:0 auto}
+#dots b{width:calc(var(--u)*1);height:calc(var(--u)*1);border-radius:50%;background:rgba(255,250,240,.3);cursor:pointer}
+#dots b.on{background:var(--yellow);transform:scale(1.3)}
+#keys{font-size:calc(var(--u)*1.15);opacity:.5}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="stage">
+<div class="dots a"></div><div class="dots b"></div>
+
+<!-- 0 封面 -->
+<section class="slide cover" data-notes="开场前把灯稍微调暗一点。按 → 或点空白处翻页；按 N 开关这个提示框（投屏前记得关掉）。">
+  <div class="tag">撒该之后 · 聊一聊</div>
+  <h1 class="riso">看完了<span class="zname">撒该</span>，<br>我们来聊点真的。</h1>
+  <div class="sub">12 月 6 日 · 路加福音 19:1-10</div>
+  <div class="small">没有标准答案。可以说“过”。</div>
+</section>
+
+<!-- 1 开场 -->
+<section class="slide" data-notes="<b>老师先说自己的，说真的那种。</b>老师先开口，孩子才会开口。<br>初三在为中考加码，高一刚过期中，都挺累的。一圈下来不评论，只说“谢谢”。">
+  <div class="tag">先聊这周</div>
+  <h1 class="riso">这周<br>最烦的一件事是什么？</h1>
+  <div class="sub">一句话就行。不想说可以说“过”。</div>
+  <div class="card step" style="--c:var(--yellow);align-self:flex-start"><div class="quote">老师先说 🙋</div></div>
+</section>
+
+<!-- 2 菜单 -->
+<section class="slide" id="menu" data-notes="挑 1～2 个就够，不用全聊。<b>“公平吗”和“你更像谁”最容易吵起来</b>，适合先上。聊完回到这一页，再点下一个；最后点右下角进入便利贴。">
+  <div class="tag">今天聊哪个？</div>
+  <div class="menu">
+    <button class="mc" data-go="t1" style="--c:var(--pink)"><span class="n">话题 1</span><span class="t">这公平吗？</span><span class="d">好人站一天没人理，坑钱的人被请吃饭</span></button>
+    <button class="mc" data-go="t2" style="--c:var(--blue)"><span class="n">话题 2</span><span class="t">你更像谁？</span><span class="d">撒该，还是那群议论的人</span></button>
+    <button class="mc" data-go="t3" style="--c:var(--green)"><span class="n">话题 3</span><span class="t">真变了，还是一时冲动？</span><span class="d">一年后他会不会后悔</span></button>
+    <button class="mc" data-go="t4" style="--c:var(--orange)"><span class="n">话题 4</span><span class="t">还四倍，会破产吗？</span><span class="d">真改变，是要付代价的</span></button>
+    <button class="mc" data-go="t5" style="--c:var(--yellow)"><span class="n">话题 5</span><span class="t">你被“看见”，是因为什么？</span><span class="d">成绩、排名、出事、长得好看？</span></button>
+    <button class="mc next" data-go="note"><span class="n">聊完了 →</span><span class="t">写一张便利贴</span><span class="d">匿名，老师念几张</span></button>
+  </div>
+</section>
+
+<!-- 话题 1 -->
+<section class="slide" id="t1" data-notes="让他们按观点站两边（或举手），各说一个理由。<br><b>可以接：</b>路加 15 章浪子的哥哥也觉得不公平。恩典本来就不是“按表现发”的；要是按表现，我们谁都排不上。人群以为自己是“好人”那一队，其实大家都需要被找。<br>别急着给答案，让他们先吵一会儿。">
+  <div class="tag" style="background:var(--pink);color:#fff">话题 1</div>
+  <h2 class="riso">耶稣去撒该家，这公平吗？</h2>
+  <div class="sub">守规矩的人站了一天没人理，坑大家钱的人，反而被请吃饭。</div>
+  <div class="sub step">就像老师总关注班里某个“问题学生”——<b>一直认真的同学，会不服吗？</b></div>
+  <div class="votes step"><button class="v" style="--c:var(--green)">公平<i>0</i></button><button class="v" style="--c:var(--pink)">不公平<i>0</i></button><button class="v" style="--c:var(--yellow)">说不清<i>0</i></button></div>
+  <div class="hint step">点一下 +1，右键 −1</div>
+  <div class="card step" style="--c:var(--blue)"><div class="quote">如果你就是那个一直守规矩的人，你心里会怎么想？</div></div>
+</section>
+
+<!-- 话题 2 -->
+<section class="slide" id="t2" data-notes="大部分人其实是“人群”：在群里吐槽、给人贴标签。这个问题比“你是罪人吗”更容易让人承认。<br><b>可以接：</b>人群说的话其实是真的，可他们只看见撒该的过去；耶稣看见的是他可以成为的样子。<br>最后一句只让大家心里想，<b>不要让人说出来</b>。">
+  <div class="tag" style="background:var(--blue);color:#fff">话题 2</div>
+  <h2 class="riso">你更像撒该，<br>还是更像那群议论的人？</h2>
+  <div class="votes step"><button class="v" style="--c:var(--yellow)">撒该<i>0</i></button><button class="v" style="--c:var(--blue)">议论的人<i>0</i></button><button class="v" style="--c:var(--pink)">都有点<i>0</i></button></div>
+  <div class="sub step">他们说的，很多都是真的。<br>可他们只看见撒该的<b>过去</b>。</div>
+  <div class="card step" style="--c:var(--green)"><div class="quote">上一次你在群里吐槽别人、给人贴标签，是什么时候？</div><div class="small">不用说出来，心里想一想。</div></div>
+</section>
+
+<!-- 话题 3 -->
+<section class="slide" id="t3" data-notes="青少年对“作秀”很敏感，让他们尽情怀疑。<br><b>可以接：</b>撒该不是自己下决心“我要做好人”，他是先被耶稣找到了（弗 2:8-10：得救是恩典，好行为是结果）。行为是果子，不是根。<br>追问：你见过一个人真的变了吗？是什么让你相信的？">
+  <div class="tag" style="background:var(--green);color:#fff">话题 3</div>
+  <h2 class="riso">撒该是真变了，还是一时冲动？</h2>
+  <div class="votes step"><button class="v" style="--c:var(--green)">真变了<i>0</i></button><button class="v" style="--c:var(--orange)">一时冲动<i>0</i></button><button class="v" style="--c:var(--yellow)">看后来<i>0</i></button></div>
+  <div class="sub step">一年以后，他会不会后悔？</div>
+  <div class="card step" style="--c:var(--pink)"><div class="quote">怎么分辨一个人是真变了，还是在“作秀”？</div></div>
+  <div class="sub step" style="font-size:calc(var(--u)*2)">你见过一个人真的变了吗？是什么让你相信的？</div>
+</section>
+
+<!-- 话题 4 -->
+<section class="slide" id="t4" data-notes="选项只是给个起点，可以说别的。<br><b>可以接：</b>撒该不是被逼着还钱的，他是在喜乐中给出去（路 19:6 “欢欢喜喜地接待”）。先被爱，才舍得。<br>如果没人开口，老师先说自己舍不得的东西。">
+  <div class="tag" style="background:var(--orange);color:#fff">话题 4</div>
+  <h2 class="riso">撒该还四倍，会不会破产？</h2>
+  <div class="sub">一半家产给穷人，骗了谁还四倍。<br class="x">真改变，是要<b>付代价</b>的。</div>
+  <div class="card step" style="--c:var(--yellow)"><div class="quote">如果耶稣今天来找你，你最舍不得的是什么？</div></div>
+  <div class="votes step"><button class="v" style="--c:var(--blue)">手机<i>0</i></button><button class="v" style="--c:var(--pink)">面子<i>0</i></button><button class="v" style="--c:var(--green)">某段关系<i>0</i></button><button class="v" style="--c:var(--orange)">周末的时间<i>0</i></button><button class="v" style="--c:var(--yellow)">别的…<i>0</i></button></div>
+</section>
+
+<!-- 话题 5 -->
+<section class="slide" id="t5" data-notes="这一题接小电影第 3 章：耶稣叫的是“撒该”这个名字，不是“税吏长”。<br>第二问可能会冷场，<b>数到 10 再说话</b>；可以先讲一个“有人不因成绩看见我”的自己的故事。">
+  <div class="tag" style="background:var(--yellow);color:var(--navy)">话题 5</div>
+  <h2 class="riso">你在学校被“看见”，通常是因为什么？</h2>
+  <div class="votes step"><button class="v" style="--c:var(--blue)">成绩<i>0</i></button><button class="v" style="--c:var(--pink)">排名<i>0</i></button><button class="v" style="--c:var(--orange)">出事<i>0</i></button><button class="v" style="--c:var(--green)">长得好看<i>0</i></button><button class="v" style="--c:var(--yellow)">会来事<i>0</i></button></div>
+  <div class="card step" style="--c:var(--blue)"><div class="quote">有没有人，不因为这些，也看见过你？</div></div>
+  <div class="sub step">耶稣叫的是<b>“撒该”</b>这个名字，<br>不是“税吏长”，也不是“那个罪人”。</div>
+</section>
+
+<!-- 便利贴 -->
+<section class="slide" id="note" data-notes="发便利贴，<b>不写名字</b>。二选一写就行。<br>收上来老师随机念几张，不评论、不猜是谁写的。标签可以念完当场撕掉；问题如果当场答不上，就说“这个问题很好，我回去想想，下周带来”。">
+  <div class="tag">写一张便利贴 · 匿名</div>
+  <h2 class="riso">二选一，写一张：</h2>
+  <div class="notes">
+    <div class="pn" style="background:var(--yellow);transform:rotate(-3deg)">一个别人给我贴过的标签<small>（或者我给自己贴的）</small></div>
+    <div class="pn" style="background:#ffc2e2;transform:rotate(2.5deg)">一个我想问上帝的问题<small>（什么问题都可以）</small></div>
+    <button class="timer" id="timer"><span id="tt">3:00</span><em>点一下开始 · 再点暂停</em></button>
+  </div>
+  <div class="small">不写名字。老师收上来，随机念几张。</div>
+</section>
+
+<!-- 结尾 -->
+<section class="slide" data-notes="一句话收住，别总结大道理。<br>两两祷告，一句就行；如果他们不好意思，老师来为大家祷告也可以。">
+  <div class="tag">最后</div>
+  <h2 class="riso" style="font-size:calc(var(--u)*4)">耶稣在人群里找到的，是一个人；<br>叫的，是他的名字。</h2>
+  <h1 class="riso step" style="color:var(--pink)">今天，祂也知道你的名字。</h1>
+  <div class="card step" style="--c:var(--green);align-self:flex-start"><div class="quote">两两一组，为对方这周<br>“最烦的那件事”祷告一句。</div></div>
+</section>
+
+<div class="grain"></div>
+</div>
+
+<div id="tips" hidden></div>
+
+<div id="bar">
+  <button id="bPrev">◀</button><button id="bNext">▶</button><button id="bMenu">话题菜单</button>
+  <div id="dots"></div>
+  <span id="keys">→ 下一步 · ← 上一步 · M 菜单 · N 老师提示 · F 全屏</span>
+  <button id="bFilm" onclick="location.href='index.html'">回到电影</button><button id="bTips">老师提示</button><button id="bFull">全屏</button>
+</div>
+</div>
+
+<script>
+const wrap = document.getElementById('wrap');
+function fit() {
+  const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  wrap.style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+const slides = [...document.querySelectorAll('.slide')];
+const idx = id => slides.findIndex(s => s.id === id);
+const MENU = idx('menu'), TOPICS = ['t1', 't2', 't3', 't4', 't5'].map(idx);
+let cur = 0, fromMenu = false;
+const tips = document.getElementById('tips');
+const GENERAL = '<h4>随时记得</h4><ul><li>问完<b>数到 10</b> 再说话，沉默是他们在想</li><li>不急着纠正，先接住：“有意思，还有谁也这么觉得？”</li><li>用第三人称：“有人会说……你觉得呢？”</li><li>不点名、不追问，标签话题不逼分享</li></ul>';
+
+const dots = document.getElementById('dots');
+slides.forEach((s, i) => { const b = document.createElement('b'); b.onclick = e => { e.stopPropagation(); show(i); }; dots.appendChild(b); });
+
+function steps(s) { return [...s.querySelectorAll('.step')]; }
+function show(i, revealAll) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides[cur].classList.remove('on');
+  cur = i; const s = slides[cur]; s.classList.add('on');
+  steps(s).forEach(e => e.classList.toggle('show', !!revealAll));
+  [...dots.children].forEach((d, k) => d.classList.toggle('on', k === cur));
+  tips.innerHTML = '<h4>这一页</h4><p>' + (s.dataset.notes || '') + '</p>' + GENERAL;
+}
+function next() {
+  const s = slides[cur], hidden = steps(s).find(e => !e.classList.contains('show'));
+  if (hidden) { hidden.classList.add('show'); return; }
+  if (cur === MENU) return show(idx('note'));
+  if (TOPICS.includes(cur)) { document.querySelector(`[data-go="${slides[cur].id}"]`).classList.add('done'); return show(MENU); }
+  show(cur + 1);
+}
+function prev() {
+  const sh = steps(slides[cur]).filter(e => e.classList.contains('show'));
+  if (sh.length) { sh[sh.length - 1].classList.remove('show'); return; }
+  if (TOPICS.includes(cur) || cur === idx('note')) return show(MENU, true);
+  show(cur - 1, true);
+}
+const toggleTips = () => { tips.hidden = !tips.hidden; };
+const full = () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); };
+
+document.getElementById('stage').addEventListener('click', next);
+document.getElementById('bNext').onclick = next;
+document.getElementById('bPrev').onclick = prev;
+document.getElementById('bMenu').onclick = () => show(MENU);
+document.getElementById('bTips').onclick = toggleTips;
+document.getElementById('bFull').onclick = full;
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); show(idx(b.dataset.go)); }));
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+  else if (e.key === 'm' || e.key === 'M' || e.key === 'Home') show(MENU);
+  else if (e.key === 'n' || e.key === 'N') toggleTips();
+  else if (e.key === 'f' || e.key === 'F') full();
+  else if (cur === MENU && e.key >= '1' && e.key <= '5') show(TOPICS[+e.key - 1]);
+});
+
+// 举手计票
+document.querySelectorAll('.v').forEach(b => {
+  const i = b.querySelector('i'); let n = 0;
+  const set = () => { i.textContent = n; i.classList.toggle('z', n === 0); }; set();
+  b.addEventListener('click', e => { e.stopPropagation(); n++; set(); });
+  b.addEventListener('contextmenu', e => { e.preventDefault(); e.stopPropagation(); n = Math.max(0, n - 1); set(); });
+});
+
+// 3 分钟计时
+const T = document.getElementById('timer'), tt = document.getElementById('tt');
+let left = 180, run = null;
+const draw = () => { tt.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); T.style.setProperty('--p', (1 - left / 180) * 100 + '%'); };
+T.addEventListener('click', e => {
+  e.stopPropagation();
+  if (left === 0) { left = 180; draw(); return; }
+  if (run) { clearInterval(run); run = null; return; }
+  run = setInterval(() => { left--; draw(); if (left <= 0) { clearInterval(run); run = null; tt.textContent = '时间到'; } }, 1000);
+});
+draw();
+show(0);
+</script>
+</body>
+</html>

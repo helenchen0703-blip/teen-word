@@ -91,6 +91,7 @@ html,body{margin:0;height:100%;background:#1d1b33;color:var(--navy);font-family:
 .ch .p.done i{width:100%!important;background:var(--blue)}
 #keys{font-size:11px;opacity:.55;white-space:nowrap}
 @media (max-width:800px){#keys{display:none}}
+#tTalk{display:inline-block;font-size:calc(var(--u)*1.6);font-weight:800;color:var(--navy);background:var(--yellow);border-radius:99px;padding:calc(var(--u)*.6) calc(var(--u)*2);text-decoration:none}
 </style>
 </head>
 <body>
@@ -616,7 +617,7 @@ function startTags() {
 }
 function showEnd() {
   const e = $('end'); let t = 60, iv = null;
-  e.innerHTML = `<h2>你卡在哪里？</h2><p>有没有一个标签，你一直撕不掉？<br>或者，有没有一个人，你一直给他贴着标签？</p><p>不用说出来。安静一分钟，跟耶稣说。</p><div class="timer">1:00</div><button id="tGo">开始安静一分钟</button><p class="cr">依据 Lifeway The Gospel Project 第 27 单元第 2 课 · 仅供本教会教学使用 · 经文：和合本<br>配音：微软 Edge 神经语音 · 钢琴：Salamander Grand Piano（Alexander Holm，CC BY 3.0）· 其他乐器：VS Chamber Orchestra CE / Versilian Community Sample Library（CC0）· 画面与音乐：Teen 事工用代码绘制</p>`;
+  e.innerHTML = `<h2>你卡在哪里？</h2><p>有没有一个标签，你一直撕不掉？<br>或者，有没有一个人，你一直给他贴着标签？</p><p>不用说出来。安静一分钟，跟耶稣说。</p><div class="timer">1:00</div><button id="tGo">开始安静一分钟</button><a id="tTalk" href="talk.html">接着聊一聊 →</a><p class="cr">依据 Lifeway The Gospel Project 第 27 单元第 2 课 · 仅供本教会教学使用 · 经文：和合本<br>配音：微软 Edge 神经语音 · 钢琴：Salamander Grand Piano（Alexander Holm，CC BY 3.0）· 其他乐器：VS Chamber Orchestra CE / Versilian Community Sample Library（CC0）· 画面与音乐：Teen 事工用代码绘制</p>`;
   e.classList.remove('hide');
   $('tGo').onclick = () => { if (iv) return; const tm = e.querySelector('.timer'); iv = setInterval(() => { t--; tm.textContent = `0:${String(t).padStart(2, '0')}`; if (t <= 0) { clearInterval(iv); tm.textContent = '阿们'; sfx('ding', .5); } }, 1000); };
 }
