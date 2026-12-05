@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>撒该 · 互动小电影</title>
+<style>
+:root{--pink:#ff48b0;--blue:#0078bf;--yellow:#ffe800;--green:#00a95c;--navy:#2c2c54;--orange:#ff6c2f;--paper:#f4ecd8;--u:10px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1d1b33;color:var(--navy);font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#wrap{position:relative;background:var(--paper);overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage .m{mix-blend-mode:multiply}
+#grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55}
+#chip{position:absolute;left:calc(var(--u)*1.6);top:calc(var(--u)*1.4);display:flex;gap:calc(var(--u)*.8);align-items:center;font-size:calc(var(--u)*1.35);font-weight:700;z-index:5}
+#chip b{background:var(--pink);color:var(--paper);padding:calc(var(--u)*.35) calc(var(--u)*.9);border-radius:99px;mix-blend-mode:multiply}
+#chip span{background:rgba(244,236,216,.85);padding:calc(var(--u)*.35) calc(var(--u)*.9);border-radius:99px}
+#cap{position:absolute;left:50%;bottom:calc(var(--u)*2.2);transform:translateX(-50%);max-width:86%;text-align:center;font-size:calc(var(--u)*2.45);line-height:1.45;font-weight:700;color:var(--navy);background:rgba(244,236,216,.93);padding:calc(var(--u)*.7) calc(var(--u)*1.6);border-radius:calc(var(--u)*.8);box-shadow:calc(var(--u)*.3) calc(var(--u)*.3) 0 rgba(255,72,176,.55);transition:opacity .3s;z-index:6}
+#cap:empty{opacity:0}
+#cap i{font-style:normal;color:var(--pink);margin-right:.4em}
+#cap.j i{color:var(--blue)}
+.ov{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;transition:opacity .4s}
+.hide{opacity:0;pointer-events:none}
+/* 开始 */
+#start{background:var(--paper);flex-direction:column;gap:calc(var(--u)*1.4);cursor:pointer}
+#start h1{margin:0;font-size:calc(var(--u)*8.5);letter-spacing:.06em;color:var(--navy);position:relative;line-height:1}
+#start h1::after{content:"矮个子撒该";position:absolute;left:.06em;top:.05em;color:var(--pink);mix-blend-mode:multiply;z-index:-1}
+#start .sub{font-size:calc(var(--u)*2);font-weight:700;color:var(--blue)}
+#start .go{margin-top:calc(var(--u)*1.5);font-size:calc(var(--u)*2.2);font-weight:800;background:var(--navy);color:var(--yellow);padding:calc(var(--u)*.9) calc(var(--u)*3);border-radius:99px;border:0;cursor:pointer}
+#start .tip{font-size:calc(var(--u)*1.25);color:#6b6585;max-width:70%;text-align:center;line-height:1.6}
+/* 讨论卡 */
+#stop{background:rgba(44,44,84,.55);backdrop-filter:blur(3px)}
+#stop .card{width:84%;max-height:90%;overflow:auto;background:var(--paper);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.2) calc(var(--u)*2.8);box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--pink)}
+#stop .k{display:inline-block;background:var(--yellow);font-weight:800;font-size:calc(var(--u)*1.3);padding:calc(var(--u)*.25) calc(var(--u)*.9);border-radius:99px;margin-bottom:calc(var(--u)*.8)}
+#stop h2{margin:0 0 calc(var(--u)*.8);font-size:calc(var(--u)*3);line-height:1.25}
+#stop .q{font-size:calc(var(--u)*1.95);line-height:1.6;font-weight:600;margin:0 0 calc(var(--u)*1.2)}
+#stop .opts{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.9);margin-bottom:calc(var(--u)*1.2)}
+#stop .opt{position:relative;overflow:hidden;text-align:left;border:calc(var(--u)*.2) solid var(--navy);background:#fff8e8;border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.9) calc(var(--u)*1.1) calc(var(--u)*.9) calc(var(--u)*3.6);font-size:calc(var(--u)*1.6);line-height:1.4;font-weight:600;color:var(--navy);cursor:pointer;font-family:inherit}
+#stop .opt b{position:absolute;left:calc(var(--u)*1);top:50%;transform:translateY(-50%);width:calc(var(--u)*2);height:calc(var(--u)*2);border-radius:50%;background:var(--navy);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*1.2)}
+#stop .opt .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--yellow);mix-blend-mode:multiply;transition:width .35s}
+#stop .opt .n{position:absolute;right:calc(var(--u)*.9);top:calc(var(--u)*.4);font-size:calc(var(--u)*1.3);font-weight:800;color:var(--pink)}
+#stop .hint{font-size:calc(var(--u)*1.15);color:#6b6585;margin:-.3em 0 calc(var(--u)*1)}
+#stop .f{font-size:calc(var(--u)*1.75);line-height:1.6;background:#fff;border-left:calc(var(--u)*.45) solid var(--blue);padding:calc(var(--u)*.8) calc(var(--u)*1.2);border-radius:0 calc(var(--u)*.6) calc(var(--u)*.6) 0;margin:0 0 calc(var(--u)*1)}
+#stop details{font-size:calc(var(--u)*1.45);line-height:1.7;margin-bottom:calc(var(--u)*1.2)}
+#stop summary{cursor:pointer;font-weight:700;color:var(--blue)}
+#stop .row{display:flex;justify-content:space-between;align-items:center;gap:1em}
+#stop .cont{font-size:calc(var(--u)*1.8);font-weight:800;background:var(--navy);color:var(--yellow);border:0;border-radius:99px;padding:calc(var(--u)*.7) calc(var(--u)*2.4);cursor:pointer;font-family:inherit}
+#stop .rs{font-size:calc(var(--u)*1.2);background:none;border:0;color:#6b6585;cursor:pointer;text-decoration:underline;font-family:inherit}
+/* 群聊 */
+#chat{z-index:8;justify-content:flex-end;padding-right:9%}
+#chat .phone{width:30%;height:88%;background:var(--navy);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*.9);box-shadow:calc(var(--u)*.6) calc(var(--u)*.6) 0 var(--pink);transform:rotate(2deg)}
+#chat .scr{height:100%;background:#efe7d3;border-radius:calc(var(--u)*1.7);overflow:hidden;display:flex;flex-direction:column}
+#chat .hd{background:#e2d8c0;text-align:center;font-weight:800;font-size:calc(var(--u)*1.35);padding:calc(var(--u)*1.1) 0 calc(var(--u)*.8)}
+#chat .ms{flex:1;padding:calc(var(--u)*.8);display:flex;flex-direction:column;gap:calc(var(--u)*.7);justify-content:flex-end;overflow:hidden}
+#chat .m{display:flex;gap:calc(var(--u)*.6);align-items:flex-start;animation:pop .35s ease-out}
+#chat .av{flex:none;width:calc(var(--u)*2.6);height:calc(var(--u)*2.6);border-radius:calc(var(--u)*.5);display:flex;align-items:center;justify-content:center;color:var(--paper);font-weight:800;font-size:calc(var(--u)*1.2)}
+#chat .nm{font-size:calc(var(--u)*.95);color:#7a7290;margin-bottom:calc(var(--u)*.15)}
+#chat .bb{background:#fff;border-radius:calc(var(--u)*.5);padding:calc(var(--u)*.5) calc(var(--u)*.8);font-size:calc(var(--u)*1.3);line-height:1.4;max-width:calc(var(--u)*17)}
+#chat .bb.v{background:var(--yellow)}
+#chat .bb small{display:block;font-size:calc(var(--u)*.9);color:#7a7290;margin-top:.2em}
+@keyframes pop{from{transform:translateY(calc(var(--u)*1)) scale(.9);opacity:0}}
+/* 标签 */
+#tags{z-index:9}
+.tag{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));background:var(--yellow);color:var(--navy);font-weight:900;font-size:calc(var(--u)*2.1);padding:calc(var(--u)*.5) calc(var(--u)*1.1);border-radius:calc(var(--u)*.3);box-shadow:calc(var(--u)*.25) calc(var(--u)*.25) 0 rgba(44,44,84,.5);cursor:pointer;user-select:none;transition:transform .6s cubic-bezier(.5,-.4,.7,1),opacity .6s}
+.tag:nth-child(3n){background:var(--pink);color:var(--paper)}
+.tag:nth-child(3n+1){background:#9fd4f5}
+.tag.off{transform:translate(-50%,-50%) translate(var(--fx),var(--fy)) rotate(calc(var(--r) * 6));opacity:0;pointer-events:none}
+#tagHint{position:absolute;top:calc(var(--u)*5);left:50%;transform:translateX(-50%);font-size:calc(var(--u)*1.7);font-weight:800;background:rgba(244,236,216,.92);padding:calc(var(--u)*.4) calc(var(--u)*1.2);border-radius:99px}
+#reveal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;transition:opacity 1.2s;pointer-events:none}
+#reveal.on{opacity:1}
+#reveal .nm{font-size:calc(var(--u)*5);font-weight:900;color:var(--navy);border-bottom:calc(var(--u)*.35) solid var(--pink);display:inline-block;min-width:calc(var(--u)*22);padding:0 .3em}
+#reveal p{font-size:calc(var(--u)*2.2);font-weight:800;margin:calc(var(--u)*1.2) 0 0;color:var(--blue)}
+/* 结尾 */
+#end{background:rgba(244,236,216,.96);flex-direction:column;gap:calc(var(--u)*1.2);text-align:center;padding:0 10%}
+#end h2{margin:0;font-size:calc(var(--u)*3.4)}
+#end p{margin:0;font-size:calc(var(--u)*1.9);line-height:1.7;font-weight:600}
+#end .timer{font-size:calc(var(--u)*6);font-weight:900;color:var(--pink);font-variant-numeric:tabular-nums}
+#end button{font-size:calc(var(--u)*1.6);font-weight:800;background:var(--navy);color:var(--yellow);border:0;border-radius:99px;padding:calc(var(--u)*.6) calc(var(--u)*2);cursor:pointer;font-family:inherit}
+#end .cr{font-size:calc(var(--u)*1);color:#7a7290;line-height:1.6;font-weight:400;margin-top:calc(var(--u)*1)}
+/* 控制条 */
+#bar{display:flex;align-items:center;gap:12px;padding:10px 14px;color:var(--paper);font-size:14px;width:100%;max-width:100%}
+#bar button{background:none;border:0;color:var(--paper);font-size:20px;cursor:pointer;width:34px;height:34px;border-radius:50%;flex:none}
+#bar button:hover{background:rgba(255,255,255,.12)}
+#chs{flex:1;display:flex;gap:4px;min-width:0}
+.ch{flex:1;min-width:0;cursor:pointer}
+.ch .t{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.7;margin-bottom:4px}
+.ch.on .t{opacity:1;color:var(--yellow);font-weight:700}
+.ch .p{height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.ch .p i{display:block;height:100%;width:0;background:var(--pink)}
+.ch .p.done i{width:100%!important;background:var(--blue)}
+#keys{font-size:11px;opacity:.55;white-space:nowrap}
+@media (max-width:800px){#keys{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="wrap">
+  <svg id="stage" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs id="defs"></defs><g id="world"></g></svg>
+  <svg id="grain" viewBox="0 0 1600 900" preserveAspectRatio="none"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .45  0 0 0 -1.6 1.25"/></filter><rect width="1600" height="900" filter="url(#gn)"/></svg>
+  <div id="chip"><b>撒该 · 互动小电影</b><span id="chname">路加福音 19:1-10</span></div>
+  <div id="cap"></div>
+  <div id="chat" class="ov hide"><div class="phone"><div class="scr"><div class="hd">耶利哥东门街坊群（499）</div><div class="ms" id="msgs"></div></div></div></div>
+  <div id="tags" class="ov hide"><div id="tagHint">点一下，把标签撕掉</div><div id="reveal"><div class="nm">&nbsp;</div><p>祂叫的，是你的名字。</p></div></div>
+  <div id="stop" class="ov hide"><div class="card" id="stopCard"></div></div>
+  <div id="end" class="ov hide"></div>
+  <div id="start" class="ov">
+   <h1>矮个子撒该</h1>
+   <div class="sub">一部互动小电影 · 路加福音 19:1-10</div>
+   <button class="go">开始 ▶</button>
+   <div class="tip">六个小章节，每章后面停下来讨论。空格 暂停/继续 · → 跳过这一句 · ↓ 下一章 · ← 本章重来 · F 全屏</div>
+  </div>
+ </div>
+ <div id="bar">
+  <button id="bPrev" title="本章重来 (←)">⏮</button>
+  <button id="bPlay" title="暂停/继续 (空格)">▶</button>
+  <button id="bNext" title="下一章 (↓)">⏭</button>
+  <div id="chs"></div>
+  <span id="keys">空格 暂停 · → 跳句 · ↓ 下一章 · F 全屏</span>
+  <button id="bFull" title="全屏 (F)">⛶</button>
+ </div>
+</div>
+<script>
+'use strict';
+const NS = 'http://www.w3.org/2000/svg';
+const INK = {pink:'#ff48b0', blue:'#0078bf', yellow:'#ffe800', green:'#00a95c', navy:'#2c2c54', orange:'#ff6c2f', paper:'#f4ecd8', skin:'#f6a77c', brown:'#a0522d', white:'#fffaf0'};
+function E(tag, at, par) { const e = document.createElementNS(NS, tag); for (const k in at || {}) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
+const $ = id => document.getElementById(id);
+const rnd = (a, b) => a + Math.random() * (b - a);
+let seed = 11; const srnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a); };
+
+// ---------- 网点图案 ----------
+const defs = $('defs');
+for (const [k, c] of Object.entries(INK)) {
+  [[1.3, 8], [2.3, 8], [3.3, 8]].forEach(([r, s], i) => {
+    const p = E('pattern', {id: `h-${k}-${i}`, width: s, height: s, patternUnits: 'userSpaceOnUse', patternTransform: `rotate(${k === 'yellow' ? 0 : k === 'pink' ? 45 : k === 'blue' ? 15 : 75})`}, defs);
+    E('circle', {cx: s / 2, cy: s / 2, r, fill: c}, p);
+  });
+}
+const rg = E('radialGradient', {id: 'spot'}, defs); E('stop', {offset: '0', 'stop-color': '#fff', 'stop-opacity': '1'}, rg); E('stop', {offset: '.55', 'stop-color': '#fff', 'stop-opacity': '.6'}, rg); E('stop', {offset: '1', 'stop-color': '#fff', 'stop-opacity': '0'}, rg);
+const msk = E('mask', {id: 'spotMask'}, defs); E('rect', {x: -5000, y: -5000, width: 12000, height: 12000, fill: '#fff'}, msk); const spotHole = E('circle', {cx: 2600, cy: 450, r: 420, fill: 'url(#spot)'}, msk);
+const ht = (k, i = 1) => `url(#h-${k}-${i})`;
+// 套色错位：同一形状两种墨，第二层偏移
+function riso(par, tag, at, inkA, inkB, off = [5, 3]) {
+  const g = E('g', {}, par);
+  E(tag, Object.assign({}, at, {fill: inkB, class: 'm', transform: `translate(${off[0]},${off[1]})`}), g);
+  E(tag, Object.assign({}, at, {fill: inkA, class: 'm'}), g);
+  return g;
+}
+
+// ---------- 角色 ----------
+const actors = [];
+function mk(g, o = {}) { const a = Object.assign({g, x: 0, y: 0, s: 1, sx: 1, r: 0, o: 1, bobA: 0, bobF: 5, ph: Math.random() * 6, walk: 0}, o); actors.push(a); return a; }
+function person(par, o) {
+  const g = E('g', {style: 'isolation:isolate'}, par);
+  const robe = o.robe || 'blue', h = o.h || 1;
+  E('ellipse', {cx: 0, cy: 2, rx: 46, ry: 9, fill: ht('navy', 1), class: 'm'}, g);
+  const legs = E('g', {}, g);
+  const lf = E('path', {d: 'M-18 -8 l-6 10 h18 z', fill: INK.navy}, legs), rf = E('path', {d: 'M18 -8 l6 10 h-18 z', fill: INK.navy}, legs);
+  const body = E('g', {}, g);
+  const H = 190 * h;
+  E('path', {d: `M-44 0 L-30 ${-H} Q0 ${-H - 14} 30 ${-H} L44 0 Z`, fill: INK[robe], class: 'm'}, body);
+  E('path', {d: `M4 ${-H - 4} L30 ${-H} L44 0 L6 0 Z`, fill: ht('navy', 1), class: 'm'}, body);
+  if (o.trim) { E('path', {d: `M-40 -16 L40 -16 L41 -6 L-41 -6 Z`, fill: INK[o.trim], class: 'm'}, body); E('path', {d: `M-4 ${-H - 6} L4 ${-H - 6} L6 -16 L-6 -16 Z`, fill: INK[o.trim], class: 'm'}, body); }
+  if (o.sash) E('path', {d: `M-30 ${-H + 4} L-18 ${-H - 4} L40 ${-H * .35} L38 ${-H * .25} Z`, fill: INK[o.sash], class: 'm'}, body);
+  if (o.chain) E('path', {d: `M-16 ${-H - 2} Q0 ${-H + 40} 16 ${-H - 2}`, stroke: INK.yellow, 'stroke-width': 5, fill: 'none', class: 'm'}, body);
+  // 手臂
+  const armL = E('path', {d: `M-28 ${-H + 6} Q-46 ${-H * .55} -40 ${-H * .38}`, stroke: INK[robe], 'stroke-width': 20, 'stroke-linecap': 'round', fill: 'none', class: 'm'}, body);
+  const armR = E('path', {d: `M28 ${-H + 6} Q46 ${-H * .55} 40 ${-H * .38}`, stroke: INK[robe], 'stroke-width': 20, 'stroke-linecap': 'round', fill: 'none', class: 'm'}, body);
+  // 头
+  const hy = -H - 36;
+  E('circle', {cx: 0, cy: hy, r: 30, fill: INK.skin, class: 'm'}, body);
+  E('circle', {cx: 4, cy: hy + 2, r: 30, fill: ht('orange', 0), class: 'm'}, body);
+  if (o.beard) E('path', {d: `M-24 ${hy + 6} Q0 ${hy + 50} 24 ${hy + 6} Q0 ${hy + 22} -24 ${hy + 6} Z`, fill: INK[o.beard], class: 'm'}, body);
+  const cl = o.cloth || 'yellow';
+  if (o.hat) E('path', {d: `M-30 ${hy - 10} Q-28 ${hy - 44} 0 ${hy - 44} Q28 ${hy - 44} 30 ${hy - 10} Z`, fill: INK[cl], class: 'm'}, body);
+  else E('path', {d: `M-34 ${hy + 4} Q-34 ${hy - 40} 0 ${hy - 40} Q34 ${hy - 40} 34 ${hy + 4} L42 ${hy + 64} L28 ${hy + 60} L24 ${hy - 6} Q0 ${hy - 20} -24 ${hy - 6} L-28 ${hy + 60} L-42 ${hy + 64} Z`, fill: INK[cl], class: 'm'}, body);
+  if (o.band) E('path', {d: `M-31 ${hy - 14} Q0 ${hy - 26} 31 ${hy - 14} L31 ${hy - 6} Q0 ${hy - 18} -31 ${hy - 6} Z`, fill: INK[o.band], class: 'm'}, body);
+  const a = mk(g, {x: o.x || 0, y: o.y || 0, s: o.s || 1, legs: [lf, rf], body, armL, armR, H});
+  return a;
+}
+function setArms(a, mode) {
+  const H = a.H;
+  const L = {down: `M-28 ${-H + 6} Q-46 ${-H * .55} -40 ${-H * .38}`, up: `M-28 ${-H + 6} Q-52 ${-H - 30} -44 ${-H - 70}`, wide: `M-28 ${-H + 6} Q-70 ${-H * .9} -86 ${-H * .7}`, chest: `M-28 ${-H + 6} Q-30 ${-H * .6} -2 ${-H * .62}`};
+  const R = {down: `M28 ${-H + 6} Q46 ${-H * .55} 40 ${-H * .38}`, up: `M28 ${-H + 6} Q52 ${-H - 30} 44 ${-H - 70}`, wide: `M28 ${-H + 6} Q70 ${-H * .9} 86 ${-H * .7}`, chest: `M28 ${-H + 6} Q30 ${-H * .6} 2 ${-H * .62}`, point: `M28 ${-H + 6} Q70 ${-H - 10} 92 ${-H - 50}`};
+  const m = typeof mode === 'string' ? [mode, mode] : mode;
+  a.armL.setAttribute('d', L[m[0]] || L.down); a.armR.setAttribute('d', R[m[1]] || R.down);
+}
+
+// ---------- 布景 ----------
+const world = $('world');
+const sets = {};
+function set(name) { const g = E('g', {id: 'set-' + name, opacity: 0, style: 'display:none'}, world); sets[name] = g; return g; }
+function palm(par, x, y, s = 1, ink = 'green') {
+  const g = E('g', {transform: `translate(${x},${y}) scale(${s})`}, par);
+  E('path', {d: 'M-10 0 Q-30 -150 6 -300 L20 -298 Q-12 -150 12 0 Z', fill: ht('brown', 2), class: 'm'}, g);
+  E('path', {d: 'M-10 0 Q-30 -150 6 -300 L12 -298 Q-20 -150 0 0 Z', fill: INK.orange, class: 'm', opacity: .6}, g);
+  const fr = [[-150, 40], [-100, -20], [-30, -60], [40, -60], [110, -20], [160, 40], [-60, 70], [70, 70]];
+  for (const [dx, dy] of fr) E('path', {d: `M12 -300 Q${dx * .5} ${-330 + dy * .3 - 60} ${dx} ${-300 + dy} Q${dx * .55} ${-320 + dy * .3 - 20} 12 -296 Z`, fill: INK[ink], class: 'm'}, g);
+  E('circle', {cx: 14, cy: -292, r: 10, fill: INK.orange, class: 'm'}, g);
+  return g;
+}
+function sky(par, w, top = INK.paper) {
+  E('rect', {x: -400, y: -400, width: w + 800, height: 1700, fill: top}, par);
+}
+function hills(par, w, y, ink = 'blue', i = 0) {
+  let d = `M-400 ${y}`; for (let x = -400; x <= w + 400; x += 160) d += ` L${x} ${y - srnd(20, 150)}`; d += ` L${w + 400} ${y + 600} L-400 ${y + 600} Z`;
+  E('path', {d, fill: ht(ink, i), class: 'm'}, par);
+}
+function houses(par, x0, x1, base) {
+  for (let x = x0; x < x1;) {
+    const w = srnd(120, 220), h = srnd(90, 210), ink = ['pink', 'orange', 'yellow'][Math.floor(srnd(0, 3))];
+    riso(par, 'rect', {x, y: base - h, width: w, height: h}, ht(ink, 2), ht('navy', 0), [4, 3]);
+    for (let k = 0; k < Math.floor(w / 70); k++) E('rect', {x: x + 24 + k * 60, y: base - h + 30, width: 22, height: 30, rx: 11, fill: INK.navy, class: 'm', opacity: .75}, par);
+    x += w + srnd(10, 40);
+  }
+}
+function stamp(par, x, y, text, ink = 'pink', size = 64, rot = -8) {
+  const g = E('g', {transform: `translate(${x},${y}) rotate(${rot})`}, par);
+  const w = text.length * size + 40;
+  E('rect', {x: -w / 2, y: -size * .8, width: w, height: size * 1.4, rx: 10, fill: 'none', stroke: INK[ink], 'stroke-width': 7, class: 'm'}, g);
+  const t = E('text', {x: 0, y: size * .32, 'text-anchor': 'middle', 'font-size': size, 'font-weight': 900, fill: INK[ink], class: 'm'}, g); t.textContent = text;
+  return mk(g, {x, y, r: rot, o: 0, s: 1});
+}
+function label(par, x, y, text, ink = 'navy', size = 34) {
+  const t = E('text', {x: 0, y: 0, 'text-anchor': 'middle', 'font-size': size, 'font-weight': 800, fill: INK[ink]}, par); t.textContent = text;
+  const g = E('g', {}, par); g.appendChild(t);
+  return mk(g, {x, y, o: 0});
+}
+
+// ===== S1 城门 =====
+const S1 = set('gate');
+sky(S1, 1600);
+riso(S1, 'circle', {cx: 300, cy: 230, r: 150}, ht('yellow', 2), ht('orange', 0), [8, 6]);
+hills(S1, 1600, 520, 'blue', 1);
+// 城墙
+riso(S1, 'path', {d: 'M-400 330 ' + Array.from({length: 30}, (_, i) => `h40 v-40 h40 v40`).join(' ') + ' V700 H-400 Z'}, ht('orange', 2), ht('pink', 0), [6, 4]);
+E('path', {d: 'M1040 700 V470 Q1170 360 1300 470 V700 Z', fill: INK.navy, class: 'm'}, S1);
+E('path', {d: 'M1010 700 V460 Q1170 330 1330 460 V700', fill: 'none', stroke: INK.yellow, 'stroke-width': 18, class: 'm'}, S1);
+E('rect', {x: -400, y: 690, width: 2400, height: 400, fill: ht('orange', 1), class: 'm'}, S1);
+E('rect', {x: -400, y: 690, width: 2400, height: 400, fill: ht('yellow', 2), class: 'm'}, S1);
+palm(S1, 140, 720, 1.1); palm(S1, 1460, 730, 1.2); palm(S1, 480, 700, .8, 'blue');
+// 罗马旗
+E('rect', {x: 940, y: 380, width: 10, height: 340, fill: INK.navy}, S1);
+const banner = E('g', {}, S1); riso(banner, 'path', {d: 'M950 400 h110 v150 l-55 -30 l-55 30 Z'}, INK.pink, INK.orange, [5, 4]);
+const sp = E('text', {x: 1005, y: 470, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 900, fill: INK.yellow, 'font-family': 'Georgia,serif'}, banner); sp.textContent = 'SPQR';
+const bannerA = mk(banner, {o: 0});
+// 行人（从城门出来）
+const travellers = [];
+const S1people = E('g', {}, S1);
+[['green', 'yellow', 1.0], ['blue', 'pink', .95], ['orange', 'blue', 1.05], ['pink', 'green', 1.0]].forEach(([r, c, s], i) => {
+  const p = person(S1people, {robe: r, cloth: c, s: s * .9, x: 1170 + i * 50, y: 760, beard: i % 2 ? null : 'navy'});
+  const b = E('g', {}, p.body); riso(b, 'rect', {x: -28, y: -p.H - 100, width: 56, height: 36, rx: 6}, ht('brown', 2), INK.yellow, [3, 2]);
+  p.o = 0; travellers.push(p);
+});
+// 税桌 + 撒该
+const booth = E('g', {}, S1);
+const zacG = E('g', {}, booth);
+const zac1 = person(zacG, {robe: 'pink', trim: 'yellow', cloth: 'yellow', hat: true, band: 'blue', chain: true, beard: 'navy', h: .78, s: .95, x: 760, y: 735});
+riso(booth, 'rect', {x: 560, y: 650, width: 400, height: 90, rx: 8}, ht('brown', 2), INK.orange, [5, 4]);
+E('rect', {x: 560, y: 640, width: 400, height: 18, fill: INK.navy, class: 'm'}, booth);
+const coinsG = E('g', {}, booth); const coins = mk(coinsG, {x: 640, y: 640, s: .6});
+for (let i = 0; i < 6; i++) for (let j = 0; j <= i % 3 + 2; j++) riso(coinsG, 'ellipse', {cx: (i - 3) * 24 + (j % 2) * 4, cy: -j * 9, rx: 16, ry: 6}, INK.yellow, INK.orange, [2, 2]);
+const scroll = E('g', {}, booth); riso(scroll, 'rect', {x: 850, y: 600, width: 90, height: 44, rx: 6}, INK.white, ht('navy', 0), [3, 3]);
+for (let k = 0; k < 3; k++) E('line', {x1: 860, x2: 928, y1: 612 + k * 10, y2: 612 + k * 10, stroke: INK.navy, 'stroke-width': 3}, scroll);
+const nameZ = label(S1, 760, 455, '撒该 Zacchaeus', 'navy', 40);
+const meanZ = label(S1, 760, 500, '“纯洁、正直”', 'blue', 30);
+const st1 = stamp(S1, 360, 470, '叛徒', 'pink', 60, -10), st2 = stamp(S1, 1220, 290, '罪人', 'pink', 60, 8), st3 = stamp(S1, 420, 610, '税吏长', 'navy', 44, 6);
+const tax = label(S1, 1180, 610, '规定 10 → 收 15', 'navy', 40);
+// 远处躲开他的人
+const shun = [];
+[['blue', 'pink', 140], ['green', 'yellow', 260], ['orange', 'blue', 1400]].forEach(([r, c, x], i) => { const p = person(S1, {robe: r, cloth: c, x, y: 820, s: 1.05, beard: i ? 'navy' : null}); p.o = 0; shun.push(p); });
+
+// ===== S2 街道 =====
+const S2 = set('street'); seed = 23;
+sky(S2, 3600);
+riso(S2, 'circle', {cx: 3100, cy: 200, r: 130}, ht('yellow', 2), ht('orange', 0), [8, 6]);
+hills(S2, 3600, 520, 'blue', 0);
+houses(S2, -200, 3800, 650);
+palm(S2, 300, 680, 1.0); palm(S2, 1900, 670, .9, 'blue'); palm(S2, 3450, 690, 1.1);
+E('rect', {x: -400, y: 640, width: 4400, height: 500, fill: ht('orange', 0), class: 'm'}, S2);
+E('rect', {x: -400, y: 640, width: 4400, height: 500, fill: ht('yellow', 2), class: 'm'}, S2);
+// 桑树
+const tree = E('g', {}, S2);
+riso(tree, 'path', {d: 'M2600 720 Q2610 560 2580 470 Q2530 430 2440 420 L2444 404 Q2540 410 2600 440 Q2620 380 2600 290 L2650 290 Q2670 400 2660 460 Q2740 420 2820 400 L2824 416 Q2730 450 2680 520 Q2690 620 2700 720 Z'}, ht('brown', 2), INK.orange, [6, 4]);
+const canopy = E('g', {}, tree);
+[[2430, 360, 110], [2560, 260, 150], [2720, 280, 150], [2850, 370, 110], [2640, 180, 130], [2500, 400, 70], [2780, 420, 80]].forEach(([x, y, r]) => {
+  riso(canopy, 'circle', {cx: x, cy: y, r}, ht('green', 2), INK.green, [6, 5]);
+});
+for (let i = 0; i < 40; i++) E('circle', {cx: srnd(2360, 2940), cy: srnd(160, 440), r: srnd(5, 9), fill: INK.pink, class: 'm', opacity: .8}, canopy);
+const canopyA = mk(canopy, {});
+// 人群（两排）+ 撒该 + 耶稣
+const crowdBack = E('g', {}, S2), zacLayer = E('g', {}, S2), crowdFront = E('g', {}, S2), jesusLayer = E('g', {}, S2), treeFront = E('g', {}, S2);
+const crowd = []; seed = 5;
+const robes = ['blue', 'green', 'orange', 'navy', 'pink', 'blue', 'green'], cloths = ['yellow', 'pink', 'blue', 'green', 'orange', 'white'];
+for (let x = 1100; x < 3500; x += srnd(70, 100)) { const p = person(crowdBack, {robe: robes[Math.floor(srnd(0, 7))], cloth: cloths[Math.floor(srnd(0, 6))], x, y: 735, s: srnd(.86, .98), beard: srnd(0, 1) > .5 ? 'navy' : null}); crowd.push(p); }
+for (let x = 1140; x < 3500; x += srnd(80, 120)) { if (x > 2470 && x < 2760) continue; const p = person(crowdFront, {robe: robes[Math.floor(srnd(0, 7))], cloth: cloths[Math.floor(srnd(0, 6))], x, y: 815, s: srnd(1.0, 1.12), beard: srnd(0, 1) > .5 ? 'navy' : null}); crowd.push(p); }
+const zac = person(zacLayer, {robe: 'pink', trim: 'yellow', cloth: 'yellow', hat: true, band: 'blue', chain: true, beard: 'navy', h: .72, s: .9, x: 1030, y: 760});
+const jesus = person(jesusLayer, {robe: 'white', sash: 'blue', cloth: 'blue', beard: 'brown', s: 1.08, x: -300, y: 800});
+const glowJ = E('ellipse', {cx: 0, cy: -170, rx: 120, ry: 170, fill: ht('yellow', 1), class: 'm'}, jesus.g); jesus.g.insertBefore(glowJ, jesus.g.firstChild);
+const disciples = [];
+[['green', 'orange'], ['blue', 'yellow'], ['orange', 'green'], ['navy', 'pink']].forEach(([r, c], i) => { disciples.push(person(jesusLayer, {robe: r, cloth: c, beard: 'navy', s: 1.02, x: -420 - i * 90, y: 805 + (i % 2) * 10})); });
+// 树枝前景（盖住撒该一部分）
+E('path', {d: 'M2380 430 Q2460 410 2560 438 L2556 452 Q2460 426 2384 446 Z', fill: INK.brown, class: 'm'}, treeFront);
+[[2420, 420, 40], [2480, 400, 34], [2380, 440, 30]].forEach(([x, y, r]) => riso(treeFront, 'circle', {cx: x, cy: y, r}, ht('green', 2), INK.green, [4, 4]));
+const bigName = stamp(S2, 2520, 160, '撒该', 'pink', 120, -6);
+const tagA = stamp(S2, 2180, 300, '税吏长', 'navy', 50, -12), tagB = stamp(S2, 2900, 560, '叛徒', 'navy', 50, 10);
+const strikeA = E('line', {x1: -110, y1: 0, x2: 110, y2: -10, stroke: INK.pink, 'stroke-width': 12, class: 'm'}, tagA.g), strikeB = E('line', {x1: -80, y1: 0, x2: 80, y2: -10, stroke: INK.pink, 'stroke-width': 12, class: 'm'}, tagB.g);
+strikeA.style.opacity = 0; strikeB.style.opacity = 0;
+const rumors = [label(S2, 1500, 420, '听说他让瞎子看见了！', 'blue', 34), label(S2, 2250, 380, '听说他跟税吏一起吃饭……', 'pink', 34), label(S2, 3000, 450, '拿撒勒人耶稣来了！', 'navy', 34)];
+const think = label(S2, 1030, 470, '……那他会不会也愿意见我？', 'pink', 32);
+const spotR = E('rect', {x: -400, y: -400, width: 4400, height: 1700, fill: INK.navy, opacity: 0, mask: 'url(#spotMask)', class: 'm'}, S2);
+const verse = label(S2, 2620, 200, '', 'navy', 58);
+
+// ===== S4 宴席 =====
+const S4 = set('house'); seed = 41;
+E('rect', {x: -400, y: -400, width: 2400, height: 1700, fill: INK.paper}, S4);
+E('rect', {x: -400, y: -400, width: 2400, height: 1100, fill: ht('yellow', 2), class: 'm'}, S4);
+E('rect', {x: -400, y: -400, width: 2400, height: 1100, fill: ht('orange', 0), class: 'm'}, S4);
+for (const x of [220, 700, 1180]) { E('path', {d: `M${x} 470 V250 Q${x + 100} 130 ${x + 200} 250 V470 Z`, fill: INK.navy, class: 'm'}, S4); for (let i = 0; i < 18; i++) E('circle', {cx: x + srnd(20, 180), cy: srnd(200, 460), r: 2.5, fill: INK.yellow}, S4); }
+E('rect', {x: -400, y: 690, width: 2400, height: 600, fill: ht('pink', 1), class: 'm'}, S4);
+const lamps = [];
+for (const x of [140, 560, 1040, 1460]) { const g = E('g', {}, S4); E('line', {x1: x, y1: 0, x2: x, y2: 120, stroke: INK.navy, 'stroke-width': 3}, g); const gl = E('circle', {cx: x, cy: 150, r: 70, fill: ht('yellow', 2), class: 'm'}, g); riso(g, 'path', {d: `M${x - 30} 140 Q${x} 175 ${x + 30} 140 Z`}, INK.orange, INK.navy, [3, 3]); E('path', {d: `M${x} 140 q-8 -14 0 -26 q8 12 0 26`, fill: INK.yellow}, g); lamps.push(gl); }
+const guestsBack = E('g', {}, S4), tableG = E('g', {}, S4), guestsFront = E('g', {}, S4);
+const guests = [];
+[[300, 'green', 'pink'], [470, 'navy', 'yellow'], [1060, 'orange', 'blue'], [1240, 'blue', 'green'], [1400, 'green', 'orange']].forEach(([x, r, c]) => guests.push(person(guestsBack, {robe: r, cloth: c, x, y: 760, s: .92, beard: 'navy'})));
+const jesus5 = person(guestsBack, {robe: 'white', sash: 'blue', cloth: 'blue', beard: 'brown', x: 660, y: 760, s: .98});
+const zac5 = person(guestsBack, {robe: 'pink', trim: 'yellow', cloth: 'yellow', hat: true, band: 'blue', chain: true, beard: 'navy', h: .72, s: .9, x: 880, y: 760});
+riso(tableG, 'rect', {x: 180, y: 640, width: 1260, height: 70, rx: 12}, ht('brown', 2), INK.orange, [6, 5]);
+for (let i = 0; i < 9; i++) { riso(tableG, 'ellipse', {cx: 260 + i * 140, cy: 638, rx: 44, ry: 12}, INK.white, INK.blue, [3, 2]); E('circle', {cx: 250 + i * 140, cy: 628, r: 10, fill: [INK.green, INK.orange, INK.pink][i % 3], class: 'm'}, tableG); }
+// 图示：一半 / 四倍
+const half = E('g', {}, S4); const halfA = mk(half, {x: 800, y: 330, o: 0});
+const hl = E('g', {}, half), hr = E('g', {}, half);
+riso(hl, 'path', {d: 'M0 -130 A130 130 0 0 0 0 130 Z'}, ht('yellow', 2), INK.orange, [5, 4]); riso(hr, 'path', {d: 'M0 -130 A130 130 0 0 1 0 130 Z'}, ht('yellow', 2), INK.orange, [5, 4]);
+const hlA = mk(hl, {}), hrA = mk(hr, {});
+const lt = E('text', {x: -60, y: 180, 'text-anchor': 'middle', 'font-size': 32, 'font-weight': 900, fill: INK.navy}, hl); lt.textContent = '一半 → 穷人';
+const rt = E('text', {x: 60, y: 180, 'text-anchor': 'middle', 'font-size': 32, 'font-weight': 900, fill: INK.navy}, hr); rt.textContent = '一半';
+const chart = E('g', {}, S4); const chartA = mk(chart, {x: 330, y: 470, o: 0});
+E('rect', {x: -40, y: -380, width: 1020, height: 440, rx: 20, fill: INK.paper, opacity: .94}, chart);
+const ct = E('text', {x: 0, y: -330, 'font-size': 34, 'font-weight': 900, fill: INK.navy}, chart); ct.textContent = '骗了别人 100 块，要还多少？';
+const b1t = E('text', {x: 0, y: -235, 'font-size': 28, 'font-weight': 700, fill: INK.blue}, chart); b1t.textContent = '律法要求（利 6:5）：本钱 + 五分之一';
+const bar1 = E('rect', {x: 0, y: -215, width: 0, height: 50, fill: INK.blue, class: 'm'}, chart);
+const b1n = E('text', {x: 0, y: -178, 'font-size': 30, 'font-weight': 900, fill: INK.navy}, chart);
+const b2t = E('text', {x: 0, y: -110, 'font-size': 28, 'font-weight': 700, fill: INK.pink}, chart); b2t.textContent = '撒该：还四倍';
+const bar2 = E('rect', {x: 0, y: -90, width: 0, height: 50, fill: INK.pink, class: 'm'}, chart);
+const b2n = E('text', {x: 0, y: -53, 'font-size': 30, 'font-weight': 900, fill: INK.navy}, chart);
+const bars = {w1: 0, w2: 0}; mk(E('g', {}, chart), {}).upd = () => {};
+const order = E('g', {}, S4); const orderA = mk(order, {o: 0});
+E('rect', {x: 90, y: 60, width: 1420, height: 200, rx: 24, fill: INK.paper, opacity: .95}, order);
+const steps = ['耶稣先来找他', '他接待耶稣', '心变了', '行为变了'].map((t, i) => { const g = E('g', {opacity: 0}, order); riso(g, 'rect', {x: 130 + i * 350, y: 110, width: 280, height: 100, rx: 18}, i === 0 ? INK.pink : ht('blue', 2), INK.yellow, [5, 4]); const tx = E('text', {x: 270 + i * 350, y: 175, 'text-anchor': 'middle', 'font-size': 38, 'font-weight': 900, fill: i === 0 ? INK.paper : INK.navy}, g); tx.textContent = t; if (i < 3) { const ar = E('text', {x: 445 + i * 350, y: 178, 'text-anchor': 'middle', 'font-size': 50, 'font-weight': 900, fill: INK.navy}, g); ar.textContent = '→'; } return g; });
+
+// ===== S5 结尾：标签 =====
+const S5 = set('tags');
+E('rect', {x: -400, y: -400, width: 2400, height: 1700, fill: INK.paper}, S5);
+riso(S5, 'circle', {cx: 800, cy: 470, r: 360}, ht('yellow', 2), ht('pink', 0), [10, 8]);
+const you = person(S5, {robe: 'navy', cloth: 'blue', s: 1.75, x: 800, y: 860});
+
+// ---------- 摄像机 ----------
+const cam = {x: 800, y: 450, z: 1};
+let curSet = null;
+function show(name) {
+  for (const k in sets) { const g = sets[k]; if (k === name) { g.style.display = ''; } else { g.style.display = 'none'; g.setAttribute('opacity', 0); } }
+  curSet = name; sets[name].setAttribute('opacity', 1);
+}
+
+// ---------- 动画时钟 ----------
+let clock = 0, paused = true, last = performance.now();
+const tweens = [];
+const EASE = {io: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, o: t => 1 - Math.pow(1 - t, 3), l: t => t, back: t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }};
+function tw(obj, to, dur = 1, ease = 'io', delay = 0) {
+  return new Promise(res => tweens.push({obj, to, from: null, t0: clock + delay, dur: Math.max(.001, dur), ease: EASE[ease], res}));
+}
+function tick(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (!paused) clock += dt;
+  for (let i = tweens.length - 1; i >= 0; i--) {
+    const T = tweens[i]; if (clock < T.t0) continue;
+    if (!T.from) { T.from = {}; for (const k in T.to) T.from[k] = T.obj[k]; }
+    const p = Math.min(1, (clock - T.t0) / T.dur), e = T.ease(p);
+    for (const k in T.to) T.obj[k] = T.from[k] + (T.to[k] - T.from[k]) * e;
+    if (p >= 1) { tweens.splice(i, 1); T.res(); }
+  }
+  for (const a of actors) {
+    const by = a.bobA * Math.abs(Math.sin(clock * a.bobF + a.ph));
+    a.g.setAttribute('transform', `translate(${a.x},${a.y - by}) rotate(${a.r}) scale(${a.s * a.sx},${a.s})`);
+    a.g.style.opacity = a.o;
+    if (a.legs) { const w = a.walk ? Math.sin(clock * 12 + a.ph) * 8 : 0; a.legs[0].setAttribute('transform', `translate(${w},0)`); a.legs[1].setAttribute('transform', `translate(${-w},0)`); }
+  }
+  for (let i = 0; i < lamps.length; i++) lamps[i].setAttribute('r', 66 + Math.sin(clock * 7 + i * 2) * 5);
+  bar1.setAttribute('width', bars.w1); bar2.setAttribute('width', bars.w2);
+  b1n.setAttribute('x', bars.w1 + 14); b2n.setAttribute('x', bars.w2 + 14);
+  b1n.textContent = bars.w1 > 5 ? Math.round(bars.w1 / 2.1) + ' 块' : ''; b2n.textContent = bars.w2 > 5 ? Math.round(bars.w2 / 2.1) + ' 块' : '';
+  spotHole.setAttribute('cx', spot.x); spotHole.setAttribute('cy', spot.y); spotHole.setAttribute('r', spot.r); spotR.setAttribute('opacity', spot.o);
+  if (curSet) sets[curSet].setAttribute('transform', `translate(800,450) scale(${cam.z}) translate(${-cam.x},${-cam.y})`);
+  requestAnimationFrame(tick);
+}
+const spot = {x: 2600, y: 420, r: 1400, o: 0};
+const sleep = s => new Promise(res => { const t = clock + s; const f = () => { if (clock >= t || cancelTok.c) res(); else requestAnimationFrame(f); }; f(); });
+
+// ---------- 声音 ----------
+const A = n => 'assets/' + n + '.m4a';
+const voices = {};
+const beds = {}; let bedCur = null, bedVol = .32, duck = 1;
+function bed(name, vol = .32) {
+  bedVol = vol;
+  for (const k in beds) if (k !== name) fadeA(beds[k], 0, 1.2, true);
+  if (!name) { bedCur = null; return; }
+  if (!beds[name]) { const a = new Audio(A(name)); a.loop = true; a.volume = 0; beds[name] = a; }
+  const a = beds[name]; bedCur = a; if (a.paused && !paused) a.play().catch(() => {}); fadeA(a, vol * duck, 1.2);
+}
+const crowdA = new Audio(A('sfx-crowd')); crowdA.loop = true; crowdA.volume = 0; let crowdVol = 0;
+function crowdSnd(v, d = 1) { crowdVol = v; if (v > 0 && crowdA.paused && !paused) crowdA.play().catch(() => {}); fadeA(crowdA, v * duck, d, v === 0); }
+function fadeA(a, to, d, stop) {
+  if (a._f) clearInterval(a._f); const from = a.volume, t0 = performance.now();
+  a._f = setInterval(() => { const p = Math.min(1, (performance.now() - t0) / (d * 1000)); a.volume = Math.max(0, Math.min(1, from + (to - from) * p)); if (p >= 1) { clearInterval(a._f); a._f = null; if (stop && to === 0) a.pause(); } }, 40);
+}
+function setDuck(v) { duck = v; if (bedCur) fadeA(bedCur, bedVol * duck, .35); if (crowdVol) fadeA(crowdA, crowdVol * duck, .35); }
+function sfx(name, vol = .8) { const a = new Audio(A('sfx-' + name)); a.volume = vol; a.play().catch(() => {}); }
+let curVoice = null, skipVoice = null;
+function say(id, who) {
+  return new Promise(res => {
+    const a = voices[id] || (voices[id] = new Audio(A(id)));
+    a.currentTime = 0; curVoice = a; setDuck(.45);
+    const cap = $('cap'); cap.className = who === '耶稣' ? 'j' : '';
+    cap.innerHTML = (who ? `<i>${who}</i>` : '') + TEXT[id];
+    let done = false; const fin = () => { if (done) return; done = true; a.onended = null; curVoice = null; skipVoice = null; setDuck(1); res(); };
+    a.onended = () => setTimeout(fin, 350); skipVoice = () => { a.pause(); fin(); };
+    a.play().catch(() => { setTimeout(fin, TEXT[id].length * 230); });
+  });
+}
+
+// ---------- 台词 ----------
+const TEXT = {
+c1a:'公元一世纪，耶利哥。约旦河边的棕榈城，富，热闹，商队天天进进出出。',
+c1b:'城门口摆着一张桌子。不管你运的是盐、是布，还是一筐枣子，路过这里，先交钱。',
+c1c:'坐在桌子后面的人，叫撒该。这个名字的意思是：纯洁、正直。',
+c1d:'可是全城的人都知道，他一点也不正直。他替罗马人收税，罗马，是占领他们国家的外国军队。',
+c1e:'他还是税吏长。规定收十块，他收十五块；多出来的，进自己口袋。',
+c1f:'所以他很有钱。也很孤单。在同胞眼里，他是叛徒，是罪人。没有人愿意和他坐一桌吃饭。',
+c2a:'这一天，耶利哥炸开了锅：拿撒勒人耶稣，要从城里经过！',
+c2b:'听说，他让瞎子看见了。听说，他还跟税吏、罪人一起吃饭。',
+c2c:'跟罪人一起吃饭？……那他，会不会也愿意见我？',
+c2d:'撒该想看看耶稣。可是他个子矮，人又多。前面，是一堵人墙。',
+c2e:'更何况，没有人会给他让路。',
+c2f:'于是，撒该做了一件很没面子的事：他跑了起来。',
+c2g:'在那个年代，有身份的男人不会在大街上跑，更不会爬树。撒该跑到前头，爬上了一棵桑树。',
+c3a:'人群涌过来了。耶稣走在中间。',
+c3b:'撒该趴在树枝上，屏住呼吸。看一眼就好，看一眼，就走。',
+c3c:'耶稣走到树下。停住了。',
+c3d:'祂抬起头。',
+c3e:'“撒该，快下来！今天，我必住在你家里。”',
+c3f:'祂没有叫他“税吏长”，没有叫他“叛徒”。祂从来没见过撒该，却叫出了他的名字。',
+c4a:'撒该急忙从树上下来，欢欢喜喜地接待耶稣。',
+c4b:'可是周围的人，脸色全变了。如果那天的耶利哥有一个群聊，大概是这样的。',
+c4c:'他们说的，很多都是真的：撒该确实骗过人。可是他们不知道的是，那一刻，撒该心里发生了什么。',
+c5a:'那天晚上，撒该家里摆了宴席。屋子里坐满了人，也坐满了尴尬。',
+c5b:'吃到一半，撒该站了起来。',
+c5c:'“主啊，我把我所有的一半给穷人；我若讹诈了谁，就还他四倍。”',
+c5d:'摩西的律法说：骗了别人，归还的时候，要多加五分之一。',
+c5e:'撒该说的，是四倍。',
+c5f:'没有人逼他。耶稣一句“你应该还钱”都没有说。',
+c5g:'注意顺序：不是撒该先变好了，耶稣才来找他；是耶稣先来找他，他才变了。',
+c6a:'“今天，救恩到了这家，因为他也是亚伯拉罕的子孙。”',
+c6b:'“人子来，为要寻找、拯救失丧的人。”',
+c6c:'那天在耶利哥，路上挤着几千人。耶稣只为一个人，停了下来。',
+c6d:'今天，祂也知道你的名字。'
+};
+
+// ---------- 讨论 ----------
+const STOPS = {
+s1: {k: '停一下 · 讨论 1', h: '如果撒该在你们学校', q: '撒该是“自己人坑自己人”。如果他是你们学校的人，他最可能是哪一种？（举手，老师点选项计票）',
+  o: ['在年级群里卖作业答案、卖“押题卷”，专赚同学钱的', '靠家里关系拿到名额的“关系户”', '天天给老师打小报告、给全班扣分的班干部', '把同学的糗事剪成视频，发抖音涨粉的'],
+  f: '全校都讨厌他，有没有道理？讨厌他的人里，会不会也有人其实很羡慕他：有钱、有门路？',
+  a: '税吏是替罗马收税的犹太人。罗马是占领者，所以税吏被同胞看作叛徒，和“罪人”归为一类。撒该是“税吏长”，多半不是靠努力爬上去的，而是比别人更会多收、更会骗。大家讨厌他，是有理由的。这正是这个故事的分量：耶稣找的不是“被误会的好人”，而是真的做错了事的人。'},
+s2: {k: '停一下 · 讨论 2', h: '你的“人墙”是什么？', q: '撒该为了见耶稣，豁出去不要面子。对你来说，什么最容易挡在你和耶稣中间？',
+  o: ['太忙：作业、刷题、补课，周末也排满了', '怕同学知道：“你还信这个？”', '觉得自己最近太差劲，“不配”', '说实话，没觉得自己需要'],
+  f: '你上一次为一件事豁出去、完全不在乎别人怎么看，是什么时候？为了什么？',
+  a: '那个年代，有地位的男人不会在街上跑，更不会爬树，撒该不管这些规矩。他听说耶稣改变了很多人：如果是真的，也许连他这样的人也还有盼望。拦住我们的，常常是太在乎别人怎么看；或者羞耻感告诉我们：“耶稣不会理你，你不配。”可耶稣看见我们，也邀请我们靠近。'},
+s3: {k: '停一下 · 讨论 3', h: '祂叫了他的名字', q: '在学校，别人最常怎么叫你？名字？外号？学号？“那个考第几的”？“谁谁的弟弟妹妹”？（快速说一圈，不想说可以跳过）。下面这个问题，先选一个：',
+  o: ['想躲：别当着全街的人叫我', '紧张：怕祂当众说出我干过的事', '不敢相信：祂怎么会认识我？', '松一口气：终于有人看见我了'],
+  pre: '如果有一个人知道你所有的事，包括你最不想让人知道的那部分，还当着全街的人叫你的名字、说今天要去你家，你的第一反应是：',
+  f: '耶稣从来没见过撒该，却叫出了他的名字。你觉得，被耶稣“看见”和被老师、被同学“看见”，有什么不一样？',
+  a: '耶稣知道你的名字，知道你的故事，连你不想让祂知道的部分也知道，祂还是来找你。在场的人一定很奇怪：耶稣怎么会认识这种人？还偏偏要住他家？也许你一直觉得耶稣很冷淡、对你很失望，会越过你去看那些“更像基督徒”的人。可福音书里的耶稣完全不是这样：祂走进人的故事里，在人还没来得及把生活收拾好以前。'},
+s4: {k: '停一下 · 讨论 4', h: '如果是你们年级群', q: '周五放学，你的好朋友和全年级都在吐槽的那个人一起去吃麻辣烫，被人拍下来发到年级群里，后面跟了一排“？？？”。你会：',
+  o: ['也跟一个“？？？”，反正大家都发了', '私聊朋友：“你怎么跟他一起？”', '已读不回，假装没看见', '在群里说一句：“人家吃个饭怎么了”'],
+  f: '群里说“撒该是罪人”，这话没错。可是“说的是事实”，就可以随便给人贴标签吗？耶稣也知道撒该是罪人，祂和群里的人有什么不一样？',
+  a: '众人给撒该贴上“罪人”的标签，觉得他不可能有什么好；耶稣要和他待在一起，在他们看来简直疯了。可是他们不知道撒该的全部故事，看不见他心里的不安、怀疑和害怕。第一印象很难改，标签就像撕不干净的胶，哪怕我们看错了人。换个位置想：如果你变了，你会希望别人早点撕掉你身上的标签吧？'},
+s5: {k: '停一下 · 讨论 5', h: '四倍，是什么感觉？', q: '期中考试，你偷看了同桌几道选择题，进了班级前五。家长会上班主任点名表扬你，你妈发了朋友圈，一百多个赞。如果你像撒该一样被耶稣找到了，接下来会发生什么？你觉得哪一步最难？',
+  o: ['找班主任说实话', '回家跟爸妈说', '跟同桌道歉', '面对朋友圈那一百多个赞'],
+  f: '撒该是“为了得救才还钱”，还是“因为得救了才还钱”？这两种差别在哪？如果有人说“等我变好了，再去找耶稣”，你会怎么回答他？',
+  a: '按律法，归还被骗的东西只要加五分之一（利 6:5），撒该给的远远超过要求，而且没有人逼他。撒该把钱拿出来，不是他得救的方法，而是他得救的结果：耶稣先来找他、叫他的名字，他接待耶稣，心就变了，行为也跟着变。我们得救是本乎恩、也因着信，不是出于行为；但神在我们里面做工，结果就是好行为（弗 2:8-10）。所以不要对自己说：“等我变好了，再去找耶稣。”'},
+};
+function showStop(id) {
+  const s = STOPS[id]; const c = $('stopCard');
+  c.innerHTML = `<div class="k">${s.k}</div><h2>${s.h}</h2><p class="q">${s.q}</p>` + (s.pre ? `<p class="q" style="font-size:calc(var(--u)*1.7)">${s.pre}</p>` : '') +
+    `<div class="opts">${s.o.map((t, i) => `<button class="opt" data-i="${i}"><span class="fill"></span><b>${'ABCD'[i]}</b>${t}<span class="n"></span></button>`).join('')}</div>` +
+    `<p class="hint">老师：每举一只手，就点一下那个选项；右键或长按减一。</p>` +
+    `<p class="f">${s.f}</p><details><summary>参考思路（老师看）</summary>${s.a}</details>` +
+    `<div class="row"><button class="rs">清零</button><button class="cont">继续 ▶</button></div>`;
+  const cnt = [0, 0, 0, 0];
+  const draw = () => { const m = Math.max(1, ...cnt); c.querySelectorAll('.opt').forEach((b, i) => { b.querySelector('.fill').style.width = (cnt[i] / m * 100) + '%'; b.querySelector('.n').textContent = cnt[i] ? cnt[i] + ' 票' : ''; }); };
+  c.querySelectorAll('.opt').forEach(b => { b.onclick = () => { cnt[b.dataset.i]++; draw(); sfx('ding', .25); }; b.oncontextmenu = e => { e.preventDefault(); cnt[b.dataset.i] = Math.max(0, cnt[b.dataset.i] - 1); draw(); }; });
+  c.querySelector('.rs').onclick = () => { cnt.fill(0); draw(); };
+  c.querySelector('.cont').onclick = () => { $('stop').classList.add('hide'); goto(chI + 1); };
+  $('stop').classList.remove('hide'); $('cap').innerHTML = '';
+}
+
+// ---------- 群聊 ----------
+const CHAT = [
+  ['卖枣的老王', 'orange', '？？？'],
+  ['拉结妈妈', 'green', '我没看错吧，他去撒该家了？'],
+  ['西门·皮匠', 'blue', '他知道撒该去年多收了我多少钱吗😡'],
+  ['路人甲', 'navy', '<span style="display:inline-block;width:5.5em;height:3.6em;background:#00a95c;border-radius:.4em;position:relative;vertical-align:middle"><span style="position:absolute;left:2.1em;top:.8em;width:1.1em;height:1.1em;background:#ff48b0;border-radius:50%"></span></span><small>树上那个是撒该吧哈哈哈哈</small>'],
+  ['法利赛人以利', 'pink', '他竟到罪人家里去住宿！<small>（路 19:7）</small>', true],
+  ['卖枣的老王', 'orange', '人设崩了'],
+  ['拉结妈妈', 'green', '散了散了，晚上谁家还有饭'],
+];
+function addMsg(i) {
+  const [n, c, t, v] = CHAT[i]; const d = document.createElement('div'); d.className = 'm';
+  d.innerHTML = `<div class="av" style="background:${INK[c]}">${n[0]}</div><div><div class="nm">${n}</div><div class="bb${v ? ' v' : ''}">${t}</div></div>`;
+  $('msgs').appendChild(d); sfx('ding', .5);
+}
+
+// ---------- 章节 ----------
+let chI = 0, bI = 0, cancelTok = {c: false};
+function crowdBob(v, f = 5) { crowd.forEach(p => { p.bobA = v * rnd(.6, 1.4); p.bobF = f * rnd(.8, 1.2); }); }
+function resetStreet() {
+  show('street'); crowd.forEach(p => { p.o = 1; p.sx = 1; p.r = 0; }); crowdBob(0);
+  Object.assign(zac, {x: 1030, y: 760, r: 0, o: 1, sx: 1, bobA: 0, walk: 0}); setArms(zac, 'down');
+  Object.assign(jesus, {x: -300, y: 800, o: 1, walk: 0}); disciples.forEach((d, i) => Object.assign(d, {x: -420 - i * 90, o: 1, walk: 0}));
+  [bigName, tagA, tagB, think, verse, ...rumors].forEach(a => a.o = 0); strikeA.style.opacity = 0; strikeB.style.opacity = 0;
+  Object.assign(spot, {x: 2600, y: 420, r: 1400, o: 0}); canopyA.r = 0;
+}
+const CH = [
+ {t: '耶利哥的有钱人', stop: 's1', setup() {
+   show('gate'); Object.assign(cam, {x: 800, y: 450, z: 1}); travellers.forEach((p, i) => Object.assign(p, {x: 1170 + i * 50, o: 0, walk: 0})); Object.assign(zac1, {o: 0}); coins.s = .6;
+   [nameZ, meanZ, st1, st2, st3, tax, bannerA].forEach(a => a.o = 0); shun.forEach(p => { p.o = 0; p.sx = 1; }); bed('bed-city', .3); crowdSnd(0);
+  }, beats: [
+   {v: 'c1a', f() { tw(cam, {z: 1.08, x: 760}, 7, 'l'); }},
+   {v: 'c1b', f() { travellers.forEach((p, i) => { p.o = 1; p.walk = 1; tw(p, {x: 700 - i * 160}, 6, 'l', i * .8).then(() => { p.walk = 0; }); tw(p, {o: 0}, 1, 'io', 5 + i * .8); }); tw(cam, {x: 820, y: 560, z: 1.35}, 3, 'io', 2); setTimeout(() => sfx('coins', .6), 3500); }},
+   {v: 'c1c', f() { tw(zac1, {o: 1}, .6); tw(nameZ, {o: 1}, .6, 'io', .4); tw(meanZ, {o: 1}, .6, 'io', 2.2); tw(cam, {x: 760, y: 560, z: 1.55}, 2); }},
+   {v: 'c1d', f() { tw(meanZ, {o: 0}, .4); tw(cam, {x: 800, y: 470, z: 1}, 1.6); tw(bannerA, {o: 1}, .8, 'io', 3.5); tw(st1, {o: 1}, .3, 'back', 1.4); sfx('whoosh', .4); }},
+   {v: 'c1e', f() { tw(st3, {o: 1}, .3, 'back', .3); tw(tax, {o: 1}, .5, 'io', 1.6); tw(coins, {s: 1.4}, 3, 'o', 1.5); setTimeout(() => sfx('coins', .8), 1600); setTimeout(() => sfx('coins', .6), 3200); }},
+   {v: 'c1f', f() { [tax, st3].forEach(a => tw(a, {o: 0}, .5)); shun.forEach((p, i) => { p.o = 0; tw(p, {o: 1}, .8, 'io', .5 + i * .3); setTimeout(() => { p.sx = -1; }, 3800 + i * 300); }); tw(st2, {o: 1}, .3, 'back', 3.2); tw(cam, {z: 1.15, x: 760, y: 500}, 6, 'l'); }},
+   {w: 1.2}
+ ]},
+ {t: '一堵人墙', stop: 's2', setup() {
+   resetStreet(); crowd.forEach(p => p.o = 0); Object.assign(cam, {x: 1700, y: 500, z: 1}); bed('bed-city', .26); crowdSnd(0);
+  }, beats: [
+   {v: 'c2a', f() { crowd.forEach((p, i) => tw(p, {o: 1}, .5, 'io', Math.random() * 2)); crowdSnd(.35, 2); crowdBob(4, 6); }},
+   {v: 'c2b', f() { rumors.forEach((r, i) => { tw(r, {o: 1}, .4, 'io', i * 1.6); tw(r, {o: 0}, .4, 'io', i * 1.6 + 2.6); }); tw(cam, {x: 2200}, 5, 'io'); }},
+   {v: 'c2c', who: '撒该', f() { tw(cam, {x: 1080, y: 560, z: 1.7}, 1.4); tw(think, {o: 1}, .5, 'io', 1); }},
+   {v: 'c2d', f() { tw(think, {o: 0}, .4); tw(cam, {x: 1300, y: 520, z: 1.25}, 1.2); tw(zac, {x: 1180}, 1, 'io', .5); const j = async () => { for (let k = 0; k < 4; k++) { await tw(zac, {y: 690}, .22, 'o'); await tw(zac, {y: 740}, .22, 'io'); } }; setTimeout(j, 1600); }},
+   {v: 'c2e', f() { const p = crowd.find(c => c.x > 1150 && c.y > 800) || crowd[0]; tw(p, {r: -8}, .2).then(() => tw(p, {r: 0}, .3)); tw(zac, {x: 1110, r: -10}, .25, 'o').then(() => tw(zac, {r: 0}, .3)); sfx('whoosh', .3); }},
+   {v: 'c2f', f() { setArms(zac, 'wide'); zac.walk = 1; zac.bobA = 10; zac.bobF = 14; sfx('run', .8); setTimeout(() => sfx('run', .7), 1600); tw(zac, {x: 2350, y: 700}, 3.6, 'io'); tw(cam, {x: 2200, y: 480, z: 1.05}, 3.6, 'io'); }},
+   {v: 'c2g', f() { setTimeout(() => sfx('run', .6), 200); tw(zac, {x: 2560}, 1.4, 'io').then(async () => { zac.bobA = 0; zac.walk = 0; setArms(zac, 'up'); await tw(zac, {y: 560, r: -6}, 1.2, 'io'); await tw(zac, {x: 2520, y: 452, r: 0}, 1.2, 'io'); setArms(zac, ['chest', 'down']); }); tw(cam, {x: 2560, y: 420, z: 1.25}, 4, 'io', 1); }},
+   {w: 1.5}
+ ]},
+ {t: '祂停下来', stop: 's3', setup() {
+   resetStreet(); Object.assign(zac, {x: 2520, y: 452}); setArms(zac, ['chest', 'down']); Object.assign(cam, {x: 1500, y: 520, z: .9}); bed('bed-tense', .28); crowdSnd(.35); crowdBob(4, 6);
+  }, beats: [
+   {v: 'c3a', f() { jesus.walk = 1; disciples.forEach(d => d.walk = 1); tw(jesus, {x: 1900}, 9, 'l'); disciples.forEach((d, i) => tw(d, {x: 1760 - i * 90}, 9, 'l')); tw(cam, {x: 1700}, 9, 'l'); }},
+   {v: 'c3b', f() { tw(cam, {x: 2520, y: 420, z: 2}, 1.5); for (let k = 0; k < 5; k++) setTimeout(() => sfx('heart', .7), 600 + k * 1000); }},
+   {v: 'c3c', f() { tw(cam, {x: 2400, y: 520, z: 1.05}, 1.2); tw(jesus, {x: 2620}, 2.2, 'o'); disciples.forEach((d, i) => tw(d, {x: 2440 - i * 90}, 2.2, 'o')); setTimeout(() => { jesus.walk = 0; disciples.forEach(d => d.walk = 0); crowdBob(0); crowdSnd(0, .6); bed(null); }, 2200); }},
+   {v: 'c3d', f() { tw(cam, {x: 2580, y: 380, z: 1.3}, 2.2, 'io'); setArms(jesus, ['down', 'point']); }},
+   {w: .8},
+   {v: 'c3e', who: '耶稣', f() { tw(bigName, {o: 1, s: 1}, .5, 'back', 1.2); bigName.s = 1.6; sfx('whoosh', .5); }},
+   {v: 'c3f', f() { bed('bed-feast', .2); tw(cam, {x: 2560, y: 360, z: .95}, 1.5); tw(tagA, {o: 1}, .3, 'back', .3); tw(tagB, {o: 1}, .3, 'back', 1.4); setTimeout(() => { strikeA.style.opacity = 1; sfx('rip', .6); }, 2600); setTimeout(() => { strikeB.style.opacity = 1; sfx('rip', .6); }, 3300); }},
+   {w: 1.5}
+ ]},
+ {t: '群聊炸了', stop: 's4', setup() {
+   resetStreet(); Object.assign(zac, {x: 2520, y: 452}); setArms(zac, ['chest', 'down']); Object.assign(jesus, {x: 2620}); setArms(jesus, ['down', 'point']); disciples.forEach((d, i) => d.x = 2440 - i * 90);
+   Object.assign(cam, {x: 2500, y: 480, z: 1.1}); bed('bed-feast', .22); crowdSnd(0); $('msgs').innerHTML = ''; $('chat').classList.add('hide');
+  }, beats: [
+   {v: 'c4a', f() { setArms(zac, 'up'); tw(zac, {x: 2560, y: 640, r: 6}, 1, 'io').then(() => tw(zac, {x: 2730, y: 800, r: 0}, .8, 'io')).then(async () => { setArms(zac, 'wide'); setArms(jesus, 'down'); for (let k = 0; k < 3; k++) { await tw(zac, {y: 760}, .2, 'o'); await tw(zac, {y: 800}, .2); } }); }},
+   {v: 'c4b', f() { bed('bed-chat', .26); crowdSnd(.3); crowd.forEach(p => { p.sx = p.x < 2600 ? 1 : -1; }); tw(cam, {x: 2300, y: 520, z: 1}, 1.5); setTimeout(() => $('chat').classList.remove('hide'), 4800); }},
+   ...CHAT.map((_, i) => ({w: i === 4 ? 2.2 : 1.6, f() { addMsg(i); }})),
+   {w: 1.5},
+   {v: 'c4c', f() { crowdSnd(0, 2); $('chat').style.opacity = .35; }},
+   {w: 1, f() { $('chat').classList.add('hide'); $('chat').style.opacity = ''; }}
+ ]},
+ {t: '还四倍', stop: 's5', setup() {
+   show('house'); Object.assign(cam, {x: 800, y: 450, z: 1}); Object.assign(zac5, {y: 760, s: .9}); setArms(zac5, 'down'); setArms(jesus5, 'down');
+   [halfA, chartA, orderA].forEach(a => a.o = 0); hlA.x = 0; hlA.y = 0; bars.w1 = 0; bars.w2 = 0; steps.forEach(s => s.setAttribute('opacity', 0)); bed('bed-feast', .28); crowdSnd(0); $('chat').classList.add('hide');
+   guests.forEach(g => g.sx = 1);
+  }, beats: [
+   {v: 'c5a', f() { cam.z = 1.25; tw(cam, {z: 1}, 5, 'o'); guests.forEach(g => { g.bobA = 2; g.bobF = 3; }); }},
+   {v: 'c5b', f() { guests.forEach(g => g.bobA = 0); bed(null); tw(zac5, {y: 700}, .8, 'back'); tw(cam, {x: 860, y: 480, z: 1.35}, 1.2); guests.forEach(g => { g.sx = g.x < 880 ? 1 : -1; }); }},
+   {v: 'c5c', who: '撒该', f() { setArms(zac5, 'wide'); tw(cam, {x: 800, y: 420, z: 1}, 1.2); tw(halfA, {o: 1}, .5, 'io', 1.5); tw(hlA, {x: -170, y: 40}, 1, 'io', 3); setTimeout(() => sfx('coins', .7), 3100); }},
+   {v: 'c5d', f() { tw(halfA, {o: 0}, .4); setArms(zac5, 'down'); tw(chartA, {o: 1}, .4); bed('bed-feast', .2); tw(bars, {w1: 120 * 2.1}, 1.4, 'o', 1.4); }},
+   {v: 'c5e', f() { tw(bars, {w2: 400 * 2.1}, 1.8, 'back'); sfx('coins', .9); setTimeout(() => sfx('coins', .7), 700); }},
+   {v: 'c5f', f() { }},
+   {v: 'c5g', f() { tw(chartA, {o: 0}, .4); orderA.o = 1; steps.forEach((s, i) => setTimeout(() => { s.setAttribute('opacity', 1); sfx('ding', .25); }, 300 + i * 1500)); }},
+   {w: 1.5}
+ ]},
+ {t: '祂来寻找', stop: null, setup() {
+   resetStreet(); Object.assign(zac, {x: 2700, y: 800}); Object.assign(jesus, {x: 2600}); disciples.forEach((d, i) => d.x = 2440 - i * 90);
+   Object.assign(cam, {x: 2500, y: 450, z: .9}); bed('bed-end', .3); crowdSnd(0); $('tags').classList.add('hide'); $('end').classList.add('hide');
+  }, beats: [
+   {v: 'c6a', who: '耶稣', f() { setArms(jesus, ['down', 'wide']); }},
+   {v: 'c6b', who: '耶稣', f() { verse.g.firstChild.textContent = '人子来，为要寻找、拯救失丧的人。'; tw(verse, {o: 1}, 1); }},
+   {v: 'c6c', f() { tw(verse, {o: 0}, .6); tw(cam, {x: 2300, y: 450, z: .62}, 3); crowd.forEach(p => tw(p, {o: .25}, 2, 'io', 1.5)); disciples.forEach(p => tw(p, {o: .25}, 2, 'io', 1.5)); tw(spot, {o: .78, r: 380, x: 2650, y: 520}, 2.5, 'io', 1.5); }},
+   {v: 'c6d', f() { }},
+   {w: 1.5, f() { show('tags'); Object.assign(cam, {x: 800, y: 450, z: 1}); startTags(); }}
+ ]},
+];
+const TAGS = ['学渣', '关系户', '社恐', '卷王', '记名机', '别人家的孩子', '透明人', '问题学生', '没救了', '年级第 380 名', '书呆子', '太胖', '他家很乱', '装'];
+function startTags() {
+  const box = $('tags'); box.querySelectorAll('.tag').forEach(t => t.remove()); $('reveal').classList.remove('on'); $('tagHint').style.opacity = 1;
+  const pos = [[50, 30], [36, 42], [64, 40], [44, 56], [58, 58], [30, 66], [70, 66], [50, 74], [38, 84], [62, 84], [27, 30], [73, 28], [50, 46], [46, 92]];
+  let left = TAGS.length;
+  TAGS.forEach((t, i) => { const d = document.createElement('div'); d.className = 'tag'; d.textContent = t; d.style.left = pos[i][0] + '%'; d.style.top = pos[i][1] + '%'; d.style.setProperty('--r', (Math.random() * 24 - 12) + 'deg'); d.style.setProperty('--fx', (Math.random() * 600 - 300) + 'px'); d.style.setProperty('--fy', (Math.random() * 300 + 300) + 'px');
+    d.onclick = () => { d.classList.add('off'); sfx('rip', .8); if (--left === 0) { $('tagHint').style.opacity = 0; setTimeout(() => $('reveal').classList.add('on'), 400); setTimeout(showEnd, 6500); } };
+    box.insertBefore(d, $('reveal')); });
+  box.classList.remove('hide'); $('cap').innerHTML = '';
+}
+function showEnd() {
+  const e = $('end'); let t = 60, iv = null;
+  e.innerHTML = `<h2>你卡在哪里？</h2><p>有没有一个标签，你一直撕不掉？<br>或者，有没有一个人，你一直给他贴着标签？</p><p>不用说出来。安静一分钟，跟耶稣说。</p><div class="timer">1:00</div><button id="tGo">开始安静一分钟</button><p class="cr">依据 Lifeway The Gospel Project 第 27 单元第 2 课 · 仅供本教会教学使用 · 经文：和合本<br>配音：微软 Edge 神经语音 · 钢琴：Salamander Grand Piano（Alexander Holm，CC BY 3.0）· 其他乐器：VS Chamber Orchestra CE / Versilian Community Sample Library（CC0）· 画面与音乐：Teen 事工用代码绘制</p>`;
+  e.classList.remove('hide');
+  $('tGo').onclick = () => { if (iv) return; const tm = e.querySelector('.timer'); iv = setInterval(() => { t--; tm.textContent = `0:${String(t).padStart(2, '0')}`; if (t <= 0) { clearInterval(iv); tm.textContent = '阿们'; sfx('ding', .5); } }, 1000); };
+}
+
+// ---------- 播放器 ----------
+async function goto(i, from = 0) {
+  cancelTok.c = true; if (skipVoice) skipVoice(); tweens.length = 0;
+  cancelTok = {c: false}; const tok = cancelTok;
+  if (i >= CH.length) return;
+  chI = i; bI = from; $('stop').classList.add('hide'); $('end').classList.add('hide'); $('tags').classList.add('hide'); $('chat').classList.add('hide'); $('cap').innerHTML = '';
+  CH[i].setup(); $('chname').textContent = `第 ${i + 1} 章 · ${CH[i].t}`; drawBar();
+  await sleep(.4);
+  while (!tok.c && bI < CH[i].beats.length) {
+    while (paused && !tok.c) await new Promise(r => setTimeout(r, 80));
+    if (tok.c) return;
+    const b = CH[i].beats[bI]; drawBar();
+    if (b.f) b.f();
+    if (b.v) await say(b.v, b.who); else await sleep(b.w || .5);
+    if (tok.c) return; bI++;
+  }
+  drawBar(); $('cap').innerHTML = '';
+  if (tok.c) return;
+  if (CH[i].stop) showStop(CH[i].stop);
+}
+function drawBar() {
+  const box = $('chs');
+  if (!box.children.length) CH.forEach((c, i) => { const d = document.createElement('div'); d.className = 'ch'; d.innerHTML = `<div class="t">${i + 1} ${c.t}</div><div class="p"><i></i></div>`; d.onclick = () => { if (paused) togglePlay(); goto(i); }; box.appendChild(d); });
+  [...box.children].forEach((d, i) => { d.classList.toggle('on', i === chI); d.querySelector('.p').classList.toggle('done', i < chI); d.querySelector('i').style.width = i === chI ? (bI / CH[i].beats.length * 100) + '%' : '0'; });
+}
+function togglePlay() {
+  paused = !paused; $('bPlay').textContent = paused ? '▶' : '⏸';
+  const all = [curVoice, bedCur, crowdVol ? crowdA : null].filter(Boolean);
+  all.forEach(a => paused ? a.pause() : a.play().catch(() => {}));
+}
+$('start').onclick = () => { $('start').classList.add('hide'); paused = false; $('bPlay').textContent = '⏸'; goto(0); };
+$('bPlay').onclick = togglePlay;
+$('bNext').onclick = () => goto(Math.min(CH.length - 1, chI + 1));
+$('bPrev').onclick = () => goto(chI);
+$('bFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); };
+document.addEventListener('keydown', e => {
+  if (!$('start').classList.contains('hide')) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); $('start').click(); } return; }
+  if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+  else if (e.key === 'ArrowRight') { if (skipVoice) skipVoice(); }
+  else if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goto(Math.min(CH.length - 1, chI + 1)); }
+  else if (e.key === 'ArrowLeft') goto(chI);
+  else if (e.key === 'f' || e.key === 'F') $('bFull').click();
+});
+// 舞台尺寸
+function fit() {
+  const W = innerWidth, H = innerHeight - 64; let w = W, h = W * 9 / 16; if (h > H) { h = H; w = H * 16 / 9; }
+  const wr = $('wrap'); wr.style.width = w + 'px'; wr.style.height = h + 'px'; document.documentElement.style.setProperty('--u', (w / 100) + 'px');
+}
+addEventListener('resize', fit); fit(); drawBar();
+// 预载
+Object.keys(TEXT).forEach(id => { const a = new Audio(); a.preload = 'auto'; a.src = A(id); voices[id] = a; });
+CH[0].setup();
+requestAnimationFrame(tick);
+window.__dbg = {goto, CH, cam, get clock() { return clock; }, set paused(v) { paused = v; }, showStop, startTags, showEnd};
+</script>
+</body>
+</html>
