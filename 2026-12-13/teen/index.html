@@ -218,6 +218,24 @@ body:has(#fresco[open]){overflow:hidden}
 #fresco button[data-do="cc"][aria-pressed="true"]{color:#102034;background:var(--leaf)}
 #fresco video::cue{font-size:80%;background-color:rgba(7,15,25,.8)}
 
+#fresco .cinema .listen{font-size:15px;letter-spacing:.05em;color:var(--leaf);padding:0 12px;border:1px solid #dec08a66;border-radius:24px}
+#fresco .cinema .listen.clean{background:#e4c991;color:#112331}
+#fresco .cinema .listen[aria-busy]{opacity:.63}
+#fresco .cinema .seek{column-gap:clamp(14px,2.2vw,44px)}
+#fresco .cinema video::cue{background:rgba(3,9,15,.74);color:#fff9e9}
+@media(max-width:800px){#fresco .cinema .g-tools b{display:none}#fresco .cinema .g-tools{justify-content:flex-end}#fresco .cinema .group{width:100%;justify-content:flex-end;gap:18px}#fresco .cinema .listen{margin-right:auto;font-size:14px}}
+@media(max-width:720px) and (orientation:portrait){#fresco .cinema .seek{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;width:100%}#fresco .cinema .seek button{font-size:14px;min-height:41px}#fresco .cinema .seek button:last-child{grid-column:1/3;justify-self:center}}
+@media(max-height:560px) and (orientation:landscape){
+ #fresco .cinema{display:grid;grid-template-columns:clamp(82px,12.5vw,123px) minmax(0,1fr) clamp(82px,12.5vw,123px);grid-template-rows:minmax(0,1fr);height:100dvh;max-width:100vw;overflow:hidden;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+ #fresco .cinema video:not(:fullscreen){grid-area:1/2;place-self:center;width:min(100%,calc(100dvh * 16/9));height:auto;max-height:100dvh;aspect-ratio:16/9;object-fit:contain}
+ #fresco .cinema .g-tools{position:static;grid-area:1/3;display:flex;align-self:center;justify-content:center;flex-wrap:nowrap;padding:0;min-width:0;width:100%;background:none;line-height:1.35}
+ #fresco .cinema .g-tools b{display:none}
+ #fresco .cinema .g-tools .group{display:flex;flex-direction:column-reverse;justify-content:center;gap:clamp(6px,4dvh,26px);align-items:center;width:100%;font-size:13px}
+ #fresco .cinema .listen{font-size:13px;letter-spacing:0;padding:0 7px;margin:0}
+ #fresco .cinema .seek{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-evenly;flex-wrap:nowrap;align-items:center;gap:0;width:100%;height:100%;padding:3px 0;font-size:13px}
+ #fresco .cinema .seek button{width:100%;padding:2px;display:flex;flex-direction:column;gap:2px;line-height:1.16;min-height:0;flex:1 1 auto;max-height:74px;font-size:clamp(12px,1.64vw,15px);white-space:normal}
+ #fresco .cinema .seek i{font-size:14px}
+}
 </style></head><body>
 <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="zh">中文</button><button data-l="en">EN</button><button data-l="both">中/EN</button></div>
 <div class="app">
@@ -250,7 +268,7 @@ const MIC='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5"
 const CROWN='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 72 12 32l22 18 16-28 16 28 22-18-4 40z"/><path d="M16 84h68"/><circle cx="50" cy="60" r="4" fill="#fff"/></svg>';
 const BOOK='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 26c-10-8-22-8-34-4v54c12-4 24-4 34 4 10-8 22-8 34-4V22c-12-4-24-4-34 4z"/><path d="M50 26v54"/><path d="M40 12c0-4 20-4 20 0"/></svg>';
 const ROUNDS=[
-{n:1,t:'世界名画',c:'c1',col:'#ef7a5a',tm:'看一幅画',art:'<img src="assets/giotto-entry.jpg" alt="">',d:'乔托《进入耶路撒冷》 · 从一件绿色的外衣，看见城门前的一瞬。',slides:[]},
+{n:1,t:'世界名画',c:'c1',col:'#ef7a5a',tm:'看一幅画',art:'<img src="assets/giotto-entry.jpg" alt="">',d:'乔托《进入耶路撒冷》 · 如果给这幅画配音，你会先听见什么？',slides:[]},
 {n:2,t:'本周课程图片',c:'c2',col:'#7b5cd6',tm:'看一张图',art:'<img src="assets/lesson-art.jpg" alt="">',d:'全城都在欢呼的那一天，王哭了。',slides:[
 `<div class="two wide"><img class="pic" src="assets/lesson-art.jpg" alt="课程图片：右边是一个人的侧脸，灰色的，低着头，用手捂着嘴，眼泪从闭着的眼睛里流下来；左下方远处是一座蓝色的城，最前面是有围墙和高楼的圣殿"><div><h3>你先看到什么？</h3><p class="big">这张图里，最大的是什么？最亮的是什么？</p><details><summary>找一找：右边这个人是谁？他在做什么？</summary><p>耶稣。祂低着头，用手捂着嘴，眼泪正顺着脸流下来。</p></details><details><summary>祂在看哪里？</summary><p>山下那座蓝色的城：耶路撒冷。最前面带围墙的大建筑，是圣殿。</p></details><details><summary>图里有欢呼的人群吗？有棕树枝吗？</summary><p>都没有。画家没有画热闹的进城，只画了进城路上的这一刻。</p></details></div></div>`,
 `<div class="two wide"><img class="pic" src="assets/lesson-art.jpg" alt="课程图片"><div><h3>王为什么哭？</h3><p>几分钟以前，门徒还在大声赞美，有人把衣服铺在路上。可是耶稣快到城边的时候，看见这座城，就哭了。</p><div class="verse">巴不得你在这日子知道关系你平安的事；无奈这事现在是隐藏的，叫你的眼看不出来。<div class="ref">路加福音 19:42</div></div><p class="big">耶稣是我们真正的王，配得我们一切的赞美。</p><div class="ask">被人欢呼的时候，耶稣想的不是自己多风光，而是这些人会不会错过祂。你觉得，祂今天看着我们这座城市，会是什么表情？</div></div></div>`]},
@@ -288,7 +306,7 @@ const MIC='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5"
 const CROWN='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 72 12 32l22 18 16-28 16 28 22-18-4 40z"/><path d="M16 84h68"/><circle cx="50" cy="60" r="4" fill="#fff"/></svg>';
 const BOOK='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 26c-10-8-22-8-34-4v54c12-4 24-4 34 4 10-8 22-8 34-4V22c-12-4-24-4-34 4z"/><path d="M50 26v54"/><path d="M40 12c0-4 20-4 20 0"/></svg>';
 const ROUNDS=[
-{n:1,t:'Classic Painting',c:'c1',col:'#ef7a5a',tm:'Look at a painting',art:'<img src="assets/giotto-entry.jpg" alt="">',d:'Giotto’s Entry into Jerusalem · A green cloak and a moment at the city gate.',slides:[]},
+{n:1,t:'Classic Painting',c:'c1',col:'#ef7a5a',tm:'Look at a painting',art:'<img src="assets/giotto-entry.jpg" alt="">',d:'Giotto’s Entry into Jerusalem · What would you hear first at the city gate?',slides:[]},
 {n:2,t:'This Week\'s Picture',c:'c2',col:'#7b5cd6',tm:'Look at a picture',art:'<img src="assets/lesson-art.jpg" alt="">',d:'On the day the whole city cheered, the King wept.',slides:[
 `<div class="two wide"><img class="pic" src="assets/lesson-art.jpg" alt="Lesson picture: on the right, a man's face in profile, grey, head bowed, a hand over his mouth, tears running from his closed eyes; far off at the lower left is a blue city, with the walled temple and its tall buildings in front"><div><h3>What do you see first?</h3><p class="big">What is the biggest thing in this picture? What is the brightest?</p><details><summary>Look closely: who is the man on the right? What is he doing?</summary><p>Jesus. His head is bowed, his hand is over his mouth, and tears are running down his face.</p></details><details><summary>Where is he looking?</summary><p>At the blue city below the hill: Jerusalem. The big walled building at the front is the temple.</p></details><details><summary>Is there a cheering crowd in the picture? Any palm branches?</summary><p>Neither. The artist didn't paint the noisy parade into the city, only this one moment on the road.</p></details></div></div>`,
 `<div class="two wide"><img class="pic" src="assets/lesson-art.jpg" alt="Lesson picture"><div><h3>Why is the King crying?</h3><p>A few minutes earlier, the disciples were praising God at the top of their voices, and people were spreading their cloaks on the road. But as Jesus came near the city and saw it, he wept.</p><div class="verse">Would that you, even you, had known on this day the things that make for peace! But now they are hidden from your eyes.<div class="ref">Luke 19:42</div></div><p class="big">Jesus is our true King, and he deserves all our praise.</p><div class="ask">While the crowd cheered for him, Jesus wasn't thinking about how famous he was. He was thinking about whether these people would miss him. If he looked at our city today, what do you think his face would look like?</div></div></div>`]},
@@ -360,7 +378,7 @@ addEventListener('resize',layout);setLang(LANG);
 function giottoGallery(){
 const dlg=document.createElement("dialog")
 dlg.id="fresco";document.body.appendChild(dlg)
-const art='assets/giotto-wall-v2.webp',film='assets/giotto-film-v2.mp4',poster='assets/giotto-cover-v2.jpg'
+const art='assets/giotto-wall-v2.webp',film='assets/giotto-film-v3.mp4',quiet='assets/giotto-quiet-v3.mp4',poster='assets/giotto-cover-v3.jpg'
 const q=s=>dlg.querySelector(s),qa=s=>Array.from(dlg.querySelectorAll(s))
 const icons={
  back:'M4 12h16M11 5l-7 7 7 7',next:'M4 12h16M13 5l7 7-7 7',close:'M5 5l14 14M5 19L19 5',
@@ -377,7 +395,7 @@ const details=[
  [[.29,.46,1.94],'手势','The hand','哪一只手最安静？','Which hand is still?', '有人攀树，有人铺衣。耶稣的右手却停在胸前，像是在祝福。祂身后的金色光环一个挨着一个，那是跟随祂的门徒。','People climb and spread their cloaks. Jesus holds his hand still in blessing. Behind him, the overlapping halos belong to his disciples.'],
  [[.535,.741,1.85],'驴蹄','The hoof','下一步，驴蹄会落在哪里？','Where will the hoof land?', '抬起的前蹄和还没收回的双手之间，只隔着一点点距离。画面停在驴蹄落地之前。你会给这一刻配什么声音？','Just a small gap separates the raised hoof from the outstretched hands. Giotto pauses the scene before the hoof lands. What would you hear?']
 ]
-const captions="WEBVTT\n\n00:00:02.170 --> 00:00:03.988 line:5% position:50% align:center size:92%\nLook at the lower right corner.\n\n00:00:04.458 --> 00:00:07.145 line:5% position:50% align:center size:92%\nThere’s someone whose face you can’t see.\n\n00:00:07.555 --> 00:00:10.815 line:5% position:50% align:center size:92%\nA green cloak is caught over his head.\n\n00:00:11.385 --> 00:00:13.742 line:5% position:50% align:center size:92%\nWhat’s he trying to do?\n\n00:00:15.412 --> 00:00:16.772 line:5% position:50% align:center size:92%\nLook just a little to the left.\n\n00:00:17.112 --> 00:00:21.149 line:5% position:50% align:center size:92%\nSomeone else is already on his knees,\nspreading a cloak across the road.\n\n00:00:21.989 --> 00:00:24.695 line:5% position:50% align:center size:92%\nNow look at the two of them together.\n\n00:00:25.585 --> 00:00:27.486 line:5% position:50% align:center size:92%\nPull it off. Lay it down.\n\n00:00:28.116 --> 00:00:31.921 line:5% position:50% align:center size:92%\nA single picture holds a\nwhole sequence of movement.\n\n00:00:33.361 --> 00:00:39.187 line:5% position:50% align:center size:92%\nOver seven centuries ago, the Italian painter\nGiotto painted this moment on a chapel wall.\n\n00:00:39.357 --> 00:00:42.210 line:5% position:50% align:center size:92%\nHe shows us the Entry into Jerusalem.\n\n00:00:44.400 --> 00:00:47.005 line:5% position:50% align:center size:92%\nLook how the crowd presses together at the gate.\n\n00:00:47.195 --> 00:00:52.496 line:5% position:50% align:center size:92%\nSome lean out in front. Others\npeer over their shoulders.\n\n00:00:53.046 --> 00:00:55.972 line:5% position:50% align:center size:92%\nTwo people have even climbed up into the trees.\n\n00:00:56.442 --> 00:00:59.733 line:5% position:50% align:center size:92%\nSee that hand on the left, gripping a branch?\n\n00:00:59.973 --> 00:01:05.055 line:5% position:50% align:center size:92%\nNow look at his waist. The folds of\nhis tunic pull towards a single point.\n\n00:01:05.575 --> 00:01:08.697 line:5% position:50% align:center size:92%\nYou can almost feel the\neffort it takes to hold on.\n\n00:01:09.637 --> 00:01:14.073 line:5% position:50% align:center size:92%\nBut follow the crowd’s gaze,\nand you’ll notice something.\n\n00:01:14.183 --> 00:01:18.480 line:5% position:50% align:center size:92%\nThe stillest figure is the very\nperson they’ve been waiting for.\n\n00:01:19.600 --> 00:01:23.264 line:5% position:50% align:center size:92%\nJesus lifts his right hand as if to bless them.\n\n00:01:23.884 --> 00:01:26.947 line:5% position:50% align:center size:92%\nBehind him, the disciples\nwalk shoulder to shoulder.\n\n00:01:27.387 --> 00:01:32.114 line:5% position:50% align:center size:92%\nBoth sides are crowded. Yet Giotto\nleaves an open space between them.\n\n00:01:32.754 --> 00:01:36.274 line:5% position:50% align:center size:92%\nInto that space steps a donkey, its head bowed.\n\n00:01:37.814 --> 00:01:40.452 line:5% position:50% align:center size:92%\nLuke records the disciples’ cry.\n\n00:01:40.722 --> 00:01:44.061 line:5% position:50% align:center size:92%\n“Blessed is the King who comes\nin the name of the Lord!”\n\n00:01:45.131 --> 00:01:50.802 line:5% position:50% align:center size:92%\nIf all you heard were those words, how\nwould you picture the king arriving?\n\n00:01:51.412 --> 00:01:55.034 line:5% position:50% align:center size:92%\nOn a tall warhorse at the head of an army?\n\n00:01:56.254 --> 00:01:57.873 line:5% position:50% align:center size:92%\nTake another look.\n\n00:01:58.903 --> 00:02:04.403 line:5% position:50% align:center size:92%\nA hoof is still in the air. The man on the\nground hasn’t yet drawn back his hands.\n\n00:02:05.443 --> 00:02:10.424 line:5% position:50% align:center size:92%\nThe prophet Zechariah describes a king\nwho comes humbly, riding on a donkey.\n\n00:02:12.064 --> 00:02:15.983 line:5% position:50% align:center size:92%\nSome in the crowd ask Jesus\nto silence his disciples.\n\n00:02:16.453 --> 00:02:22.085 line:5% position:50% align:center size:92%\nJesus answers, “If these were silent,\nthe very stones would cry out.”\n\n00:02:24.095 --> 00:02:27.816 line:5% position:50% align:center size:92%\nNow take a step back and\nlook at the whole painting.\n\n00:02:29.346 --> 00:02:31.181 line:5% position:50% align:center size:92%\nIf you were standing at the gate,\n\n00:02:31.651 --> 00:02:34.262 line:5% position:50% align:center size:92%\nhow would you welcome this King?\n\n"
+const captions="WEBVTT\n\n00:00:03.120 --> 00:00:06.202 line:3% position:50% align:center size:92%\nIf you made the soundtrack for this painting,\n\n00:00:06.213 --> 00:00:09.449 line:3% position:50% align:center size:92%\nwho would get that sound?\n\n00:00:11.199 --> 00:00:13.224 line:3% position:50% align:center size:92%\nLook up to the left.\n\n00:00:13.235 --> 00:00:15.644 line:3% position:50% align:center size:92%\nYes, that hand.\n\n00:00:15.655 --> 00:00:18.725 line:3% position:50% align:center size:92%\nSee how far he’s bent the branch?\n\n00:00:19.335 --> 00:00:22.780 line:3% position:50% align:center size:92%\nOh, there’s someone in the other tree too.\n\n00:00:22.791 --> 00:00:24.224 line:3% position:50% align:center size:92%\nWho’s he looking at?\n\n00:00:25.194 --> 00:00:27.619 line:3% position:50% align:center size:92%\nFollow his gaze down…\n\n00:00:27.630 --> 00:00:29.522 line:3% position:50% align:center size:92%\nand there’s Jesus.\n\n00:00:30.502 --> 00:00:34.678 line:3% position:50% align:center size:92%\nSeven centuries ago in Padua, Italy,\n\n00:00:34.688 --> 00:00:37.138 line:3% position:50% align:center size:92%\nGiotto painted the day Jesus entered Jerusalem\n\n00:00:37.148 --> 00:00:39.791 line:3% position:50% align:center size:92%\non the wall of a small chapel.\n\n00:00:40.861 --> 00:00:43.908 line:3% position:50% align:center size:92%\nI love these few seconds in the bottom right.\n\n00:00:43.919 --> 00:00:47.189 line:3% position:50% align:center size:92%\nHow can a painting have seconds?\n\n00:00:48.570 --> 00:00:50.945 line:3% position:50% align:center size:92%\nWatch these two men in turn.\n\n00:00:50.956 --> 00:00:54.965 line:3% position:50% align:center size:92%\nOne still has his cloak over his head.\n\n00:00:54.976 --> 00:00:58.908 line:3% position:50% align:center size:92%\nHis neighbour is already on\nhis knees, spreading his out.\n\n00:00:59.188 --> 00:01:01.296 line:3% position:50% align:center size:92%\nGiotto takes a single action\n\n00:01:01.307 --> 00:01:03.272 line:3% position:50% align:center size:92%\nand gives it to two people to act out.\n\n00:01:06.432 --> 00:01:07.551 line:3% position:50% align:center size:92%\nWait.\n\n00:01:07.562 --> 00:01:11.154 line:3% position:50% align:center size:92%\nWill the next step sound as loud?\n\n00:01:12.024 --> 00:01:15.468 line:3% position:50% align:center size:92%\nLook, the hoof is still in the air.\n\n00:01:15.480 --> 00:01:18.832 line:3% position:50% align:center size:92%\nAnd those hands haven’t pulled away yet.\n\n00:01:20.392 --> 00:01:22.389 line:3% position:50% align:center size:92%\nWhen that hoof comes down,\n\n00:01:22.400 --> 00:01:25.992 line:3% position:50% align:center size:92%\na layer of cloth will soften the sound.\n\n00:01:27.172 --> 00:01:29.427 line:3% position:50% align:center size:92%\nThey take off their own cloaks\n\n00:01:29.438 --> 00:01:31.587 line:3% position:50% align:center size:92%\nto make a road for a king.\n\n00:01:31.598 --> 00:01:33.777 line:3% position:50% align:center size:92%\nAnd look at this king.\n\n00:01:33.788 --> 00:01:35.581 line:3% position:50% align:center size:92%\nHe’s riding a donkey.\n\n00:01:36.611 --> 00:01:40.523 line:3% position:50% align:center size:92%\nIn Luke’s Gospel the disciples praise God aloud,\n\n00:01:40.534 --> 00:01:44.058 line:3% position:50% align:center size:92%\n“Blessed is the King who comes\nin the name of the Lord!”\n\n00:01:44.778 --> 00:01:49.585 line:3% position:50% align:center size:92%\nSome in the crowd ask Jesus to quiet his disciples.\n\n00:01:52.895 --> 00:01:54.195 line:3% position:50% align:center size:92%\nJesus answers,\n\n00:01:54.206 --> 00:01:58.027 line:3% position:50% align:center size:92%\n“I tell you, if these were silent,\n\n00:01:58.038 --> 00:02:01.064 line:3% position:50% align:center size:92%\nthe stones would cry out.”\n\n00:02:02.674 --> 00:02:05.770 line:3% position:50% align:center size:92%\nWhenever I read that, I think back\n\n00:02:05.780 --> 00:02:07.802 line:3% position:50% align:center size:92%\nto that wall in Padua.\n\n00:02:08.572 --> 00:02:10.527 line:3% position:50% align:center size:92%\nSeven hundred years on…\n\n00:02:10.538 --> 00:02:11.767 line:3% position:50% align:center size:92%\nlisten.\n\n00:02:11.778 --> 00:02:13.284 line:3% position:50% align:center size:92%\nThat wall is still speaking.\n\n"
 const vtt=URL.createObjectURL(new Blob([captions],{type:'text/vtt'}))
 let page=0,detail=0,reveal=false,timer=0,remaining=30,past=null,closeLayer=null
 const l=(z,e)=>LANG==='en'?e:z, both=(z,e)=>LANG==='both'?z+'<span class="eng" lang="en">'+e+'</span>':l(z,e)
@@ -394,9 +412,9 @@ function panel(){
  const actions=txt=>'<div class="actions">'+txt+'</div>'
  const more=()=>btn('answer',(reveal?l('收起','Hide'):l('看看画里的线索','Show a clue'))+ico(reveal?'less':'more',16),'line','aria-expanded="'+reveal+'"')
  if(page===0)return top('Giotto di Bondone')+'<h1>'+both('进入耶路撒冷','Entry into Jerusalem')+'</h1>'+(LANG==='both'?'':'<div class="ital" lang="it">Ingresso a Gerusalemme</div>')+verse+
- '<p class="lead">'+both('城门外，有个人连脸都看不见。<br>他在忙什么？','At the city gate, one face is hidden.<br>What is he doing?')+'</p>'+
+ '<p class="lead">'+both('如果给这幅画配音，<br>第一声，你会配给谁？','Imagine a soundtrack for this painting.<br>Who makes the first sound?')+'</p>'+
  '<span class="g-meta">'+l('约 1305 年　·　湿壁画　·　意大利，帕多瓦','c. 1305　·　Fresco　·　Padua, Italy')+'</span>'+
- actions(btn('watch',ico('play',16)+l('播放导赏','Play film')+'<span class="time">02:39</span>','gold')+btn('to1',l('先看原画','Look first')+ico('next'),'line'))
+ actions(btn('watch',ico('play',16)+l('播放导赏','Play film')+'<span class="time">02:20</span>','gold')+btn('to1',l('先看原画','Look first')+ico('next'),'line'))
  if(page===1)return top('02  /  Osservare')+'<h2>'+both('安静看画，三十秒。','Look quietly for 30 seconds.')+'</h2>'+verse+'<p>'+both('第一眼，你看到了哪里？现在再找一个刚才没注意到的细节。','Where did you look first? Now find something you missed the first time.')+'</p><p>'+both('时间到了，和身边的人分享一件你看见的事，和一种你感受到的心情。','When time is up, share one thing you saw and one feeling you had.')+'</p>'+actions(btn('timer',l('开始静观','Start timer'),'gold')+'<span class="g-clock" role="timer">0:30</span>'+btn('reset',ico('reset'),'','aria-label="'+l('重置','Reset')+'"'))
  if(page===2){
   let [pos,zh,en,question,eng,ans,ansEn]=details[detail]
@@ -444,12 +462,40 @@ function makeLayer(content,cls){
 }
 const dismiss=()=>btn('dismiss',ico('close')+l('关闭','Close'))
 function watch(){
- const seek=[[0,'一件外衣','A cloak'],[33,'走进壁画','The fresco'],[69,'众人的目光','The gaze'],[97,'骑驴的王','The King']]
- const el=makeLayer('<div class="g-tools"><b>'+l('进入耶路撒冷','Entry into Jerusalem')+'</b><div class="group">'+btn('cc','EN · CC','','aria-pressed="'+(LANG!=='zh')+'" aria-label="English captions"')+dismiss()+'</div></div>'+
+ const seek=[[0,'树上的手','In the trees'],[40,'画里的几秒','A few seconds'],[63,'下一步','The next step'],[86,'骑驴的王','The King'],[109,'石头的声音','The stones']]
+ const el=makeLayer('<div class="g-tools"><b>'+l('进入耶路撒冷','Entry into Jerusalem')+'</b><div class="group">'+btn('narrate',l('关闭旁白','Voice off'),'listen')+btn('cc','EN · CC','','aria-pressed="'+(LANG!=='zh')+'" aria-label="English captions"')+dismiss()+'</div></div>'+
  '<video controls playsinline preload="metadata" poster="'+poster+'" src="'+film+'"><track kind="subtitles" label="English" srclang="en" src="'+vtt+'"></video>'+
  '<div class="seek">'+seek.map(([s,z,e])=>btn('jump'+s,'<i>'+('0'+Math.floor(s/60)).slice(-2)+':'+('0'+Math.floor(s%60)).slice(-2)+'</i>'+l(z,e))).join('')+'</div>','cinema')
  let v=el.querySelector('video');v.textTracks[0].mode=LANG==='zh'?'disabled':'showing'
  v.textTracks.onchange=()=>el.querySelector('[data-do=cc]').setAttribute('aria-pressed',v.textTracks[0].mode==='showing')
+ let clean=false, switching=false
+ const aud=el.querySelector('[data-do=narrate]')
+ function label(){
+  aud.textContent=clean?l('开启旁白','Voice on'):l('关闭旁白','Voice off')
+  aud.title=clean?l('切换至普通话导赏','Play Mandarin narration'):l('只听音乐和环境声','Listen with music and ambient sound only')
+  aud.classList.toggle('clean',clean)
+ }
+ label()
+ aud.onclick=()=>{
+  if(switching)return
+  const at=v.currentTime||0,playing=!v.paused,rate=v.playbackRate,cc=v.textTracks[0].mode
+  switching=true
+  aud.setAttribute('aria-busy','true')
+  v.onloadedmetadata=()=>{
+   v.onloadedmetadata=null
+   if(at>0)v.currentTime=Math.min(at,Math.max(0,v.duration-.1))
+   v.textTracks[0].mode=cc
+   v.playbackRate=rate
+   switching=false
+   aud.removeAttribute('aria-busy')
+  }
+  v.onerror=()=>{switching=false;aud.removeAttribute('aria-busy')}
+  clean=!clean
+  label()
+  v.src=clean?quiet:film
+  v.load()
+  if(playing)v.play().catch(()=>{})
+ }
  v.onended=()=>{if(!document.fullscreenElement&&!v.webkitDisplayingFullscreen&&closeLayer){closeLayer();goto(1)}}
  v.play().catch(()=>{})
 }
