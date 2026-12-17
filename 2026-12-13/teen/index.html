@@ -71,6 +71,153 @@ html[lang=en] .ask::before,.dup .ask::before{content:"Think · "}
 video::cue{font-size:90%;background:rgba(0,0,0,.72)}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}.zoom img{max-width:96vw;max-height:96vh}
 @media(max-width:760px){.fan{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}.rcard{position:relative;left:auto;bottom:auto;margin:0;width:100%;height:240px;transform:none!important}.rcard .art{inset:36px 10px 74px}.rcard h3{font-size:19px;bottom:28px}.two,.two.wide,.steps,.anchors,.parts{grid-template-columns:1fr}.info{flex-wrap:wrap}}
+/* Giotto · fresco study */
+#fresco{--leaf:#e4c795;--shell:#fff5e0;--dim:#bfbdaf;--edge:#dac09150;--book:"Baskerville","Georgia","Times New Roman","Songti SC","STSong","Noto Serif CJK SC",serif;--type:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;width:100%;height:100%;max-width:none;max-height:none;position:fixed;inset:0;overflow:auto;padding:0;margin:0;border:0;color:var(--shell);background:radial-gradient(ellipse at 33% 44%,#24364a 0%,#132336 43%,#0a1727 87%);font:16px/1.6 var(--sans);isolation:isolate;overscroll-behavior:contain}
+#fresco::backdrop{background:#091323}
+#fresco:before{content:"";position:fixed;inset:0;z-index:-1;opacity:.19;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' opacity='.55' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");pointer-events:none}
+body:has(#fresco[open]){overflow:hidden}
+#fresco *{box-sizing:border-box}
+#fresco button,#fresco a{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:.6em;color:inherit;font:inherit;border:0;background:none;cursor:pointer;text-decoration:none;padding:0;transition:color .2s,background .2s,opacity .2s}
+#fresco button:focus-visible,#fresco a:focus-visible{outline:2px solid var(--leaf);outline-offset:5px}
+#fresco button:hover,#fresco a:hover{color:var(--leaf)}
+#fresco button:disabled{opacity:.28;cursor:default}
+#fresco svg{display:block;flex:none}
+#fresco .folio{position:relative;margin:auto;max-width:1920px;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:0 clamp(28px,4.7vw,94px)}
+#fresco header,#fresco footer{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:clamp(64px,9.3svh,96px);color:var(--dim);font-size:15px}
+#fresco header{border-bottom:1px solid var(--edge);padding-top:env(safe-area-inset-top)}
+#fresco .g-brand,#fresco .group{display:flex;align-items:center;gap:18px}
+#fresco .g-brand{color:var(--leaf);font:21px/1.2 var(--type);letter-spacing:.15em}
+#fresco .g-brand i{font:italic 18px var(--book);letter-spacing:.03em;color:var(--dim)}
+#fresco .g-brand svg{width:40px;height:40px}
+#fresco .split{background:var(--edge);height:20px;width:1px}
+#fresco .g-languages{display:flex;gap:18px;align-items:center;font-size:14px}
+#fresco [aria-pressed=true]{color:var(--leaf)}
+#fresco .g-languages button[aria-pressed=true]{box-shadow:0 1px 0 var(--leaf)}
+#fresco header button{min-height:32px}
+#fresco main{width:100%;display:grid;grid-template-columns:minmax(0,1.19fr) minmax(0,1fr);gap:clamp(34px,5vw,98px);align-items:center;justify-content:center;margin:auto;max-width:1610px;padding:clamp(29px,4.3svh,66px) 0}
+#fresco .g-mount{display:flex;align-items:center;justify-content:center;position:relative;min-width:0}
+#fresco .g-panel{position:relative;width:min(100%,73svh);padding:0;display:block;isolation:isolate;box-shadow:0 20px 47px #050d17aa,0 3px 8px #06101f;cursor:zoom-in}
+#fresco .g-panel:after{content:'';pointer-events:none;position:absolute;inset:-8px;border:1px solid #d0ae7666}
+#fresco .g-window{display:block;position:relative;width:100%;aspect-ratio:2000/1882;overflow:hidden;background:#152232}
+#fresco .g-window img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.15s cubic-bezier(.25,.74,.25,1);transform-origin:0 0}
+#fresco .g-expand{display:grid;place-items:center;position:absolute;right:15px;bottom:15px;width:42px;height:42px;background:#0b1c2bcc;border:1px solid #f9e4ba99;border-radius:50%;color:var(--shell)}
+#fresco .g-panel:hover .g-expand{background:#102337;color:var(--leaf)}
+#fresco .g-text{max-width:680px;width:100%;padding-right:min(1.4vw,20px);animation:gIn .54s ease-out}
+@keyframes gIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+#fresco .over{display:flex;gap:15px;align-items:center;color:var(--leaf);letter-spacing:.21em;font:clamp(13px,1.13vw,18px)/1.4 var(--book);text-transform:uppercase;margin-bottom:clamp(16px,3.2svh,36px)}
+#fresco .over:before{content:"";height:1px;width:38px;background:var(--leaf)}
+#fresco h1,#fresco h2,#fresco p,#fresco blockquote{margin:0}
+#fresco h1,#fresco h2{font:normal clamp(38px,4.95vw,86px)/1.25 var(--type);letter-spacing:.06em;text-wrap:balance;color:var(--shell)}
+#fresco h2{font-size:clamp(29px,3.05vw,55px);letter-spacing:.035em;line-height:1.36}
+#fresco .ital{font:italic clamp(23px,2.3vw,39px)/1.3 var(--book);color:var(--leaf);margin-top:9px;letter-spacing:.01em}
+#fresco .g-text .g-rule{display:flex;gap:10px;align-items:center;color:var(--leaf);margin:clamp(14px,3.4svh,36px) 0}
+#fresco .g-rule:after{content:"";height:1px;width:99px;background:linear-gradient(90deg,var(--leaf),transparent)}
+#fresco .g-text p,#fresco .g-text blockquote{font:normal clamp(18px,1.57vw,28px)/1.85 var(--type);color:#e9dfcd;margin-top:1em;text-wrap:pretty}
+#fresco .g-text .lead{font-size:clamp(19px,1.7vw,31px);margin:0;line-height:1.8}
+#fresco .g-text .g-meta,#fresco .g-cite{display:block;font:normal clamp(14px,1.05vw,18px)/1.8 var(--sans);letter-spacing:.05em;color:var(--dim);margin-top:16px}
+#fresco .actions{display:flex;align-items:center;gap:clamp(18px,2.4vw,46px);margin-top:clamp(24px,4.6svh,54px);flex-wrap:wrap}
+#fresco button.gold{color:#102033;background:linear-gradient(108deg,#f1dbaf,#d8b57f);min-height:54px;padding:14px 25px;gap:14px;font-size:clamp(16px,1.16vw,21px);font-weight:600;border-radius:3px;box-shadow:0 5px 24px #0b11193d}
+#fresco button.gold:hover{background:#f6e4c0}
+#fresco .time{font:17px/1.2 var(--book);letter-spacing:.02em;padding-left:14px;border-left:1px solid #15233060}
+#fresco button.line,#fresco a.line{font-size:clamp(15px,1.12vw,20px);border-bottom:1px solid var(--edge);min-height:42px;color:var(--leaf)}
+#fresco button.line:hover,#fresco a.line:hover{color:var(--shell);border-color:currentColor}
+#fresco footer{min-height:clamp(76px,10.7svh,100px);border-top:1px solid var(--edge);padding-bottom:env(safe-area-inset-bottom)}
+#fresco .g-steps{display:flex;align-self:stretch;gap:clamp(20px,3vw,62px)}
+#fresco .g-steps button{position:relative;color:var(--dim);font-size:clamp(16px,1.14vw,21px);letter-spacing:.08em}
+#fresco .g-steps button[aria-current],#fresco .g-steps button:hover{color:var(--leaf)}
+#fresco .g-steps button[aria-current]:before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--leaf)}
+#fresco .g-steps i{font:italic 1.22em var(--book);opacity:.8}
+#fresco .turn{border:1px solid var(--edge);width:44px;height:44px;border-radius:50%}
+#fresco .turn:enabled:hover{background:#e8ca9614;border-color:var(--leaf)}
+#fresco .g-text .eng{display:block;font:italic .86em/1.4 var(--book);margin-top:.25em;letter-spacing:0;color:#d3c8b2}
+#fresco .g-text h1 .eng,#fresco .g-text h2 .eng{font-size:.53em}
+#fresco .g-text .group{flex-wrap:wrap;gap:14px}
+#fresco .mini{width:clamp(45px,4.2vw,71px);aspect-ratio:1;position:relative;border:1px solid transparent;opacity:.6}
+#fresco .mini[aria-pressed=true]{outline:1px solid var(--leaf);outline-offset:4px;opacity:1}
+#fresco .mini:hover{opacity:1}
+#fresco .mini span{width:100%;height:100%;background-repeat:no-repeat;background-size:290%;background-image:url('assets/giotto-wall-v2.webp')}
+#fresco .g-detail .over{margin:24px 0 16px}
+#fresco .g-detail p{margin-top:12px}
+#fresco .g-detail .actions{margin-top:20px}
+#fresco .answer{font-size:.96em;margin-top:18px;border-left:1px solid var(--leaf);padding-left:18px}
+#fresco .answer p{font-size:clamp(17px,1.38vw,25px)}
+#fresco .g-clock{font:46px var(--book);color:var(--leaf);font-variant-numeric:tabular-nums}
+#fresco .g-overlay{position:fixed;inset:0;background:#050e19;z-index:6;display:flex;flex-direction:column;align-items:center;overflow:auto}
+#fresco [hidden]{display:none!important}
+#fresco .g-tools{width:100%;display:flex;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 4vw 12px;align-items:center;gap:16px;color:var(--leaf);min-height:66px;flex-wrap:wrap}
+#fresco .g-tools b{font:21px var(--type);letter-spacing:.08em}
+#fresco .g-tools button{min-height:36px;min-width:34px}
+#fresco .g-overlay video{display:block;width:min(100%,calc((100dvh - 150px)*16/9));height:auto;aspect-ratio:16/9;background:#040a0f;margin:auto;flex-shrink:0}
+#fresco .g-overlay video:fullscreen{width:100%;height:100%}
+#fresco .seek{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,60px);flex-wrap:wrap;min-height:78px;padding:12px 14px max(env(safe-area-inset-bottom),12px);color:var(--dim)}
+#fresco .seek button{font-size:15px;min-height:32px}
+#fresco .seek i{font:italic 17px var(--book);color:var(--leaf)}
+#fresco .g-loupe{position:relative;overflow:hidden;flex:1;width:100%;touch-action:none;cursor:zoom-in;user-select:none}
+#fresco .g-loupe img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;user-select:none;pointer-events:none}
+#fresco .g-loupe.zooming{cursor:grab}
+#fresco .g-loupe.zooming:active{cursor:grabbing}
+#fresco .g-overlay .hint{padding:14px 12px max(14px,env(safe-area-inset-bottom));color:var(--dim);font-size:14px}
+#fresco .g-text .credits{font:14px/1.65 var(--sans);color:var(--dim);margin-top:20px}
+#fresco .credits a{text-decoration:underline;text-underline-offset:4px}
+#fresco[data-lang="en"] h1,#fresco[data-lang="en"] h2{font-family:var(--book);letter-spacing:0}
+#fresco[data-lang="en"] .g-brand{letter-spacing:0;font-family:var(--book)}
+#fresco[data-lang="en"] .g-steps button{letter-spacing:0}
+#fresco[data-lang="en"] .g-text p,#fresco[data-lang="en"] .g-text blockquote{font-family:var(--book);line-height:1.54}
+@media(max-width:1000px){
+ #fresco .folio{padding:0 3.6vw}#fresco main{gap:4vw;grid-template-columns:1fr 1fr}
+ #fresco .g-steps{gap:2vw}#fresco .g-steps button{font-size:14px}
+ #fresco .g-brand i{display:none}#fresco .g-brand{gap:12px}
+ #fresco button.gold{min-height:48px;padding:11px 17px}
+ #fresco .group{gap:12px}#fresco .g-text{padding:0}
+}
+@media(max-width:760px) and (orientation:portrait), (max-width:620px){
+ #fresco .folio{padding:0 5vw}#fresco .g-brand{font-size:16px;gap:8px;letter-spacing:.07em}#fresco .g-brand svg{width:26px;height:26px}
+ #fresco header{min-height:58px;font-size:14px;gap:8px}#fresco header .group,#fresco .g-languages{gap:10px;font-size:13px}#fresco .g-languages button{font-size:13px}
+ #fresco main{display:flex;flex-direction:column;gap:27px;padding:24px 0 30px;justify-content:flex-start}#fresco .g-text{width:100%;max-width:540px}
+ #fresco .g-mount{width:100%}#fresco .g-panel{width:min(90%,43svh,490px)}
+ #fresco .g-expand{width:33px;height:33px;bottom:8px;right:8px}#fresco .g-panel:after{inset:-5px}
+ #fresco .g-text .g-rule{display:none}#fresco .over{font-size:12px;margin-bottom:9px;gap:10px}
+ #fresco h1{font-size:clamp(32px,8.8vw,50px)}#fresco .ital{margin:3px 0 12px;font-size:21px}
+ #fresco .g-text p,#fresco .g-text .lead,#fresco .g-text blockquote{line-height:1.62;font-size:18px}
+ #fresco .actions{margin-top:19px;gap:18px}#fresco .g-text .g-meta{margin-top:10px;font-size:13px}
+ #fresco .g-detail .over{margin:19px 0 10px}#fresco .g-detail .group{gap:16px}
+ #fresco footer{position:sticky;bottom:0;background:#0f1e2ef7;box-shadow:0 -12px 16px #0f1e2e66;z-index:3;min-height:65px;margin:0 -5vw;padding:0 4vw env(safe-area-inset-bottom)}
+ #fresco .g-steps{width:100%;gap:4px;justify-content:space-between}#fresco .g-steps button{font-size:14px;letter-spacing:0;flex-direction:column;gap:0}#fresco footer .group{display:none}#fresco .g-steps i{font-size:15px}
+ #fresco .g-tools{font-size:14px}#fresco .g-tools b{font-size:17px}
+ #fresco .seek{gap:6px;display:grid;grid-template-columns:1fr 1fr;width:100%;padding-bottom:max(26px,env(safe-area-inset-bottom))}#fresco .seek button{font-size:14px;min-height:42px}
+ #fresco .g-overlay video{width:100%}#fresco .hint{text-align:center}
+ #fresco[data-lang=en] .g-brand{font-size:16px}
+}
+@media(max-width:370px){#fresco .g-brand svg,#fresco .split{display:none}#fresco .g-steps button{font-size:13px}}
+@media(max-height:560px) and (orientation:landscape){
+ #fresco header{min-height:44px}#fresco main{padding:18px 0}#fresco footer{min-height:54px}
+ #fresco .g-text .g-rule{display:none}#fresco .g-text .lead{margin-top:12px;font-size:16px}#fresco .over{font-size:12px;margin-bottom:5px}
+ #fresco h1{font-size:34px}#fresco .ital{font-size:21px}#fresco .actions{margin-top:15px}
+ #fresco .g-overlay video{width:100%;height:100dvh;object-fit:contain}#fresco .g-tools{min-height:45px;padding:3px 2vw}
+ #fresco .cinema .g-tools{position:absolute;z-index:8;top:0;right:0;background:linear-gradient(#000a,transparent)}#fresco .cinema .g-tools b{opacity:0}
+ #fresco .g-panel{width:min(100%,65svh)}#fresco .turn{width:34px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){#fresco *{transition:none!important;animation:none!important}}
+@media(min-width:761px) and (max-height:865px){
+ #fresco .g-text:has(.answer) .g-rule{display:none}
+ #fresco .g-text:has(.answer) .g-cite{margin-top:5px}
+ #fresco .g-text:has(.answer) .actions{margin-top:14px}
+ #fresco .g-text:has(.answer) p{margin-top:12px;line-height:1.63}
+ #fresco .g-text:has(.answer) .over{margin-bottom:14px}
+}
+@media(min-width:761px) and (orientation:portrait){
+ #fresco main{display:flex;flex-direction:column;padding:24px 0;gap:26px}
+ #fresco .g-panel{width:min(48svh,78vw)}
+ #fresco .g-text{width:min(64svh,78vw);text-align:center}
+ #fresco .g-text .g-rule{display:none}#fresco .over{justify-content:center;margin-bottom:10px}
+ #fresco .over:before{display:none}#fresco .ital{margin:5px 0 14px}
+ #fresco .g-text .actions,#fresco .g-text .group{justify-content:center;margin-top:16px}
+ #fresco header,#fresco footer{min-height:70px}
+}
+#fresco button[data-do="cc"]{padding:0 10px;font-size:14px;color:#c2c3c6;border:1px solid var(--edge);border-radius:2px}
+#fresco button[data-do="cc"][aria-pressed="true"]{color:#102034;background:var(--leaf)}
+#fresco video::cue{font-size:80%;background-color:rgba(7,15,25,.8)}
+
 </style></head><body>
 <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="zh">中文</button><button data-l="en">EN</button><button data-l="both">中/EN</button></div>
 <div class="app">
@@ -103,17 +250,7 @@ const MIC='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5"
 const CROWN='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 72 12 32l22 18 16-28 16 28 22-18-4 40z"/><path d="M16 84h68"/><circle cx="50" cy="60" r="4" fill="#fff"/></svg>';
 const BOOK='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 26c-10-8-22-8-34-4v54c12-4 24-4 34 4 10-8 22-8 34-4V22c-12-4-24-4-34 4z"/><path d="M50 26v54"/><path d="M40 12c0-4 20-4 20 0"/></svg>';
 const ROUNDS=[
-{n:1,t:'世界名画',c:'c1',col:'#ef7a5a',tm:'看一幅画',art:'<img src="assets/giotto-entry.jpg" alt="">',d:'乔托《进入耶路撒冷》：画面正中间，是一头驴。',slides:[
-`<h3>先看短片：名画解说室</h3><video class="vid" controls preload="metadata" playsinline poster="assets/painter-intro-poster.jpg" src="assets/painter-intro.mp4"><track kind="subtitles" srclang="en" label="English" src="assets/painter-intro.en.vtt"></video><p style="text-align:center;margin-top:10px">乔托和这幅《进入耶路撒冷》。看完再一起细看这幅画。</p>`,
-`<div class="two wide"><img class="pic" src="assets/giotto-entry.jpg" alt="乔托《进入耶路撒冷》：蓝色的天空下，耶稣骑着一头驴从左边走来，身后跟着一群门徒；右边城门口挤着迎接的人，有人把衣服铺在地上；后面有人爬在树上"><div><h3>先安静看 30 秒</h3><p class="big">你的眼睛最先看到哪里？</p><p>不用急着回答。看完之后，说一个你看见的东西，再说一个你感觉到的东西。</p></div></div>`,
-`<div class="two wide"><img class="pic" src="assets/giotto-entry.jpg" alt="乔托《进入耶路撒冷》"><div><h3>找一找</h3>
-<details><summary>耶稣骑的是什么？祂的手在做什么？</summary><p>一头驴，不是高头大马。祂举起右手，像是在祝福迎面来的人。</p></details>
-<details><summary>祂身后跟着的是谁？</summary><p>门徒。他们挤在一起，头上都有金色的光圈。</p></details>
-<details><summary>城门口的人在忙什么？</summary><p>有人把衣服铺在驴要走的路上；还有人正把衣服从头上往下脱，脸都被蒙住了。乔托把“脱衣服”这个动作，一格一格地画了出来。</p></details>
-<details><summary>往后面看：树上有什么？</summary><p>有人爬到了树上，在折树枝。上个星期，也有一个人爬到了树上，他叫什么名字？</p></details></div></div>`,
-`<div class="two wide"><img class="pic" src="assets/giotto-entry.jpg" alt="乔托《进入耶路撒冷》"><div><h3>画面的正中间是谁？</h3><p class="big">不是耶稣，是那头驴。</p><p>七百年前，画家画“王”，通常要画宝座、金冠、战马。乔托却把一头低着头的驴，放在了整幅画最显眼的地方。</p><div class="verse">看哪，你的王来到你这里！他是公义的，并且施行拯救，谦谦和和地骑着驴。<div class="ref">撒迦利亚书 9:9</div></div><div class="ask">人群迎接的是一位“王”。可是这位王，和他们心里想的那种王，哪里不一样？</div></div></div>`,
-`<h3>关于这幅画</h3><p class="big">《进入耶路撒冷》</p><p>乔托（Giotto di Bondone，约 1267–1337）· 约 1305 年 · 湿壁画 · 意大利帕多瓦，斯克罗维尼礼拜堂。</p><p>在乔托以前，画里的人常常是扁平的，像贴在金色背景上的纸片。乔托让人有了重量，有了表情，站在真实的蓝天底下。后来的人说，文艺复兴是从他这里开始的。</p><p>这座礼拜堂是一个叫斯克罗维尼的银行家出钱建的。他的父亲靠放高利贷发了大财，名声很坏。一般认为，他建这座礼拜堂，是想为父亲、也为自己赎罪。</p><div class="ask">上周的撒该是税吏，这周出钱的是放高利贷人家的儿子。一个因为钱而出名的家庭，请人把耶稣的一生画满了整面墙。你觉得他最想让人看见的是哪一幅？</div>`,
-]},
+{n:1,t:'世界名画',c:'c1',col:'#ef7a5a',tm:'看一幅画',art:'<img src="assets/giotto-entry.jpg" alt="">',d:'乔托《进入耶路撒冷》 · 从一件绿色的外衣，看见城门前的一瞬。',slides:[]},
 {n:2,t:'本周课程图片',c:'c2',col:'#7b5cd6',tm:'看一张图',art:'<img src="assets/lesson-art.jpg" alt="">',d:'全城都在欢呼的那一天，王哭了。',slides:[
 `<div class="two wide"><img class="pic" src="assets/lesson-art.jpg" alt="课程图片：右边是一个人的侧脸，灰色的，低着头，用手捂着嘴，眼泪从闭着的眼睛里流下来；左下方远处是一座蓝色的城，最前面是有围墙和高楼的圣殿"><div><h3>你先看到什么？</h3><p class="big">这张图里，最大的是什么？最亮的是什么？</p><details><summary>找一找：右边这个人是谁？他在做什么？</summary><p>耶稣。祂低着头，用手捂着嘴，眼泪正顺着脸流下来。</p></details><details><summary>祂在看哪里？</summary><p>山下那座蓝色的城：耶路撒冷。最前面带围墙的大建筑，是圣殿。</p></details><details><summary>图里有欢呼的人群吗？有棕树枝吗？</summary><p>都没有。画家没有画热闹的进城，只画了进城路上的这一刻。</p></details></div></div>`,
 `<div class="two wide"><img class="pic" src="assets/lesson-art.jpg" alt="课程图片"><div><h3>王为什么哭？</h3><p>几分钟以前，门徒还在大声赞美，有人把衣服铺在路上。可是耶稣快到城边的时候，看见这座城，就哭了。</p><div class="verse">巴不得你在这日子知道关系你平安的事；无奈这事现在是隐藏的，叫你的眼看不出来。<div class="ref">路加福音 19:42</div></div><p class="big">耶稣是我们真正的王，配得我们一切的赞美。</p><div class="ask">被人欢呼的时候，耶稣想的不是自己多风光，而是这些人会不会错过祂。你觉得，祂今天看着我们这座城市，会是什么表情？</div></div></div>`]},
@@ -151,17 +288,7 @@ const MIC='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5"
 const CROWN='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 72 12 32l22 18 16-28 16 28 22-18-4 40z"/><path d="M16 84h68"/><circle cx="50" cy="60" r="4" fill="#fff"/></svg>';
 const BOOK='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 26c-10-8-22-8-34-4v54c12-4 24-4 34 4 10-8 22-8 34-4V22c-12-4-24-4-34 4z"/><path d="M50 26v54"/><path d="M40 12c0-4 20-4 20 0"/></svg>';
 const ROUNDS=[
-{n:1,t:'Classic Painting',c:'c1',col:'#ef7a5a',tm:'Look at a painting',art:'<img src="assets/giotto-entry.jpg" alt="">',d:'Giotto, <i>Entry into Jerusalem</i>: right in the middle of the picture is a donkey.',slides:[
-`<h3>Watch first: The Painting Room</h3><video class="vid" controls preload="metadata" playsinline poster="assets/painter-intro-poster.jpg" src="assets/painter-intro.mp4"><track kind="subtitles" srclang="en" label="English" src="assets/painter-intro.en.vtt"></video><p style="text-align:center;margin-top:10px">Giotto and his <i>Entry into Jerusalem</i>. After the film, we'll look at the painting together up close. Chinese audio — turn on English subtitles (CC) in the player.</p>`,
-`<div class="two wide"><img class="pic" src="assets/giotto-entry.jpg" alt="Giotto, Entry into Jerusalem: under a blue sky, Jesus rides a donkey in from the left with a group of disciples behind him; on the right, people crowd at the city gate to meet him, and someone spreads a cloak on the ground; behind them, people have climbed into a tree"><div><h3>First, look quietly for 30 seconds</h3><p class="big">Where do your eyes go first?</p><p>No need to rush. When you're done, name one thing you see, and one thing you feel.</p></div></div>`,
-`<div class="two wide"><img class="pic" src="assets/giotto-entry.jpg" alt="Giotto, Entry into Jerusalem"><div><h3>Look closely</h3>
-<details><summary>What is Jesus riding? What is his hand doing?</summary><p>A donkey, not a tall warhorse. He raises his right hand as if he is blessing the people coming to meet him.</p></details>
-<details><summary>Who is following behind him?</summary><p>His disciples. They are crowded together, and they all have golden halos.</p></details>
-<details><summary>What are the people at the city gate busy doing?</summary><p>One is spreading his cloak on the road where the donkey will walk. Another is pulling his cloak off over his head, so his face is covered. Giotto painted the moment of taking off a cloak step by step.</p></details>
-<details><summary>Look further back: what's in the tree?</summary><p>People have climbed up into the tree and are breaking off branches. Last week someone else climbed a tree too. What was his name?</p></details></div></div>`,
-`<div class="two wide"><img class="pic" src="assets/giotto-entry.jpg" alt="Giotto, Entry into Jerusalem"><div><h3>Who is right in the middle?</h3><p class="big">Not Jesus. The donkey.</p><p>Seven hundred years ago, when painters painted a king, they usually painted a throne, a golden crown, a warhorse. But Giotto put a donkey with its head bowed in the most eye-catching spot in the whole painting.</p><div class="verse">Behold, your king is coming to you; righteous and having salvation is he, humble and mounted on a donkey.<div class="ref">Zechariah 9:9</div></div><div class="ask">The crowd was welcoming a "king." But how was this King different from the kind of king they had in mind?</div></div></div>`,
-`<h3>About this painting</h3><p class="big"><i>Entry into Jerusalem</i></p><p>Giotto di Bondone (about 1267–1337) · about 1305 · fresco · Scrovegni Chapel, Padua, Italy.</p><p>Before Giotto, the people in paintings were often flat, like paper cutouts stuck onto a gold background. Giotto gave people weight and real expressions, and set them under a real blue sky. Later, people said the Renaissance started with him.</p><p>This chapel was paid for by a banker named Scrovegni. His father had become very rich by lending money at sky-high interest, and he had a terrible reputation. Most historians think the son built the chapel to make up for his father's sins, and his own.</p><div class="ask">Last week Zacchaeus was a tax collector. This week the man who paid for the painting is the son of a moneylender. A family famous for its money asked an artist to cover the walls with the whole life of Jesus. Which painting do you think he most wanted people to see?</div>`,
-]},
+{n:1,t:'Classic Painting',c:'c1',col:'#ef7a5a',tm:'Look at a painting',art:'<img src="assets/giotto-entry.jpg" alt="">',d:'Giotto’s Entry into Jerusalem · A green cloak and a moment at the city gate.',slides:[]},
 {n:2,t:'This Week\'s Picture',c:'c2',col:'#7b5cd6',tm:'Look at a picture',art:'<img src="assets/lesson-art.jpg" alt="">',d:'On the day the whole city cheered, the King wept.',slides:[
 `<div class="two wide"><img class="pic" src="assets/lesson-art.jpg" alt="Lesson picture: on the right, a man's face in profile, grey, head bowed, a hand over his mouth, tears running from his closed eyes; far off at the lower left is a blue city, with the walled temple and its tall buildings in front"><div><h3>What do you see first?</h3><p class="big">What is the biggest thing in this picture? What is the brightest?</p><details><summary>Look closely: who is the man on the right? What is he doing?</summary><p>Jesus. His head is bowed, his hand is over his mouth, and tears are running down his face.</p></details><details><summary>Where is he looking?</summary><p>At the blue city below the hill: Jerusalem. The big walled building at the front is the temple.</p></details><details><summary>Is there a cheering crowd in the picture? Any palm branches?</summary><p>Neither. The artist didn't paint the noisy parade into the city, only this one moment on the road.</p></details></div></div>`,
 `<div class="two wide"><img class="pic" src="assets/lesson-art.jpg" alt="Lesson picture"><div><h3>Why is the King crying?</h3><p>A few minutes earlier, the disciples were praising God at the top of their voices, and people were spreading their cloaks on the road. But as Jesus came near the city and saw it, he wept.</p><div class="verse">Would that you, even you, had known on this day the things that make for peace! But now they are hidden from your eyes.<div class="ref">Luke 19:42</div></div><p class="big">Jesus is our true King, and he deserves all our praise.</p><div class="ask">While the crowd cheered for him, Jesus wasn't thinking about how famous he was. He was thinking about whether these people would miss him. If he looked at our city today, what do you think his face would look like?</div></div></div>`]},
@@ -219,7 +346,7 @@ $$('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));if(!ROUNDS_EN)
 function subsMode(){$$('#stage video').forEach(v=>v.querySelectorAll('track').forEach(t=>{t.track.mode=LANG==='zh'?'disabled':'showing'}))}
 function layout(){const n=ROUNDS.length,narrow=innerWidth<=760;$$('.rcard').forEach((c,i)=>{c.classList.toggle('sel',i===cur);if(narrow){c.style.transform='';return}const k=i-(n-1)/2,lift=i===cur?-30:0;const sp=n>5?160:n>4?178:196;c.style.transform=`translateX(${k*sp}px) translateY(${Math.abs(k)*14+lift}px) rotate(${k*6}deg) scale(${i===cur?1.06:1})`;c.style.zIndex=i===cur?10:5-Math.abs(Math.round(k))})}
 function pick(i){cur=i;$('#ih').textContent=ROUNDS[i].n+' · '+ROUNDS[i].t;$('#ip').textContent=ROUNDS[i].d;layout()}
-function open(i){ri=i;round=ROUNDS[i];idx=0;$('#hub').style.display='none';$('#deck').style.display='block';$('#dchip').textContent=UI[LANG].chip(round.n);$('#dchip').style.background=round.col;$('#dtitle').textContent=round.t;show();scrollTo(0,0)}
+function open(i){if(i===0){enterFresco();return}ri=i;round=ROUNDS[i];idx=0;$('#hub').style.display='none';$('#deck').style.display='block';$('#dchip').textContent=UI[LANG].chip(round.n);$('#dchip').style.background=round.col;$('#dtitle').textContent=round.t;show();scrollTo(0,0)}
 function show(){$('#stage').innerHTML=round.slides[idx];$('#dots').textContent=(idx+1)+' / '+round.slides.length;$('#prev').disabled=idx===0;$('#next').textContent=idx===round.slides.length-1?UI[LANG].back:UI[LANG].next;
  $$('#stage .pic').forEach(p=>p.onclick=()=>{$('#zimg').src=p.src;$('#zoom').style.display='flex'});
  $$('#stage .pickb').forEach(b=>b.onclick=()=>b.classList.toggle('on'));$$('#stage .blank').forEach(b=>b.onclick=()=>b.classList.toggle('show'));subsMode();scrollTo(0,0)}
@@ -230,4 +357,151 @@ addEventListener('keydown',e=>{if($('#zoom').style.display==='flex'){if(e.key===
  if(round){if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='Escape')home()}
  else{if(e.key==='ArrowRight')pick((cur+1)%ROUNDS.length);else if(e.key==='ArrowLeft')pick((cur+ROUNDS.length-1)%ROUNDS.length);else if(e.key==='Enter'&&!e.target.closest('button'))open(cur)}});
 addEventListener('resize',layout);setLang(LANG);
+function giottoGallery(){
+const dlg=document.createElement("dialog")
+dlg.id="fresco";document.body.appendChild(dlg)
+const art='assets/giotto-wall-v2.webp',film='assets/giotto-film-v2.mp4',poster='assets/giotto-cover-v2.jpg'
+const q=s=>dlg.querySelector(s),qa=s=>Array.from(dlg.querySelectorAll(s))
+const icons={
+ back:'M4 12h16M11 5l-7 7 7 7',next:'M4 12h16M13 5l7 7-7 7',close:'M5 5l14 14M5 19L19 5',
+ zoom:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',play:'M6 3l14 9L6 21Z',
+ less:'M4 12h16',more:'M4 12h16M12 4v16',reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',
+ star:'M12 0l2 9 7-6-6 7 9 2-9 2 6 7-7-6-2 9-2-9-7 6 6-7-9-2 9-2-6-7 7 6Z'}
+const ico=(k,d=19)=>'<svg width="'+d+'" height="'+d+'" viewBox="0 0 24 24" fill="'+(['star','play'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
+const mark='<svg width="40" height="40" viewBox="-24 -24 48 48" fill="none" stroke="currentColor" aria-hidden="true"><circle r="14"/><circle r="11" stroke-width=".5"/>'+Array.from({length:24},(_,i)=>'<path transform="rotate('+15*i+')" d="M0 -16V-'+(i%3?19:23)+'"/>').join('')+'<g transform="translate(-9 -9) scale(.75)"><path stroke="none" fill="currentColor" d="'+icons.star+'"/></g></svg>'
+const pages=[['导赏','Film'],['静观','Look'],['细读','Details'],['经文','Scripture'],['画家','Artist']]
+const details=[
+ [[.753,.792,1.93],'外衣','The cloak','这两个人，谁快了一步？','Who is one step ahead?', '一个人的脸还蒙在衣服里，另一个人已经跪下来铺衣。把两个姿势连起来，你能看见一个动作的先后。','One face is still hidden in a cloak. The other man is already kneeling to spread his. Read the two poses as a sequence.'],
+ [[.231,.202,2.55],'树枝','The branch','哪里让你看出他在用力？','Where can you see the strain?', '先看抓住树枝的手，再沿着袖子看到腰间。衣褶收紧，身体往另一边倾。上周也有人爬树看耶稣，你还记得撒该吗？','Follow the hand gripping the branch down to the waist. The fabric pulls tight as the body leans away. Remember Zacchaeus in last week’s tree?'],
+ [[.817,.501,2.06],'目光','The crowd','城门口的人都在看哪里？','Where is the crowd looking?', '有人探身向前，有人从别人肩头望出去。顺着他们的目光往左看，你会遇到一只抬起来的手。','Some lean forward. Others peer over a shoulder. Trace their gaze to the left and you’ll come to a raised hand.'],
+ [[.29,.46,1.94],'手势','The hand','哪一只手最安静？','Which hand is still?', '有人攀树，有人铺衣。耶稣的右手却停在胸前，像是在祝福。祂身后的金色光环一个挨着一个，那是跟随祂的门徒。','People climb and spread their cloaks. Jesus holds his hand still in blessing. Behind him, the overlapping halos belong to his disciples.'],
+ [[.535,.741,1.85],'驴蹄','The hoof','下一步，驴蹄会落在哪里？','Where will the hoof land?', '抬起的前蹄和还没收回的双手之间，只隔着一点点距离。画面停在驴蹄落地之前。你会给这一刻配什么声音？','Just a small gap separates the raised hoof from the outstretched hands. Giotto pauses the scene before the hoof lands. What would you hear?']
+]
+const captions="WEBVTT\n\n00:00:02.170 --> 00:00:03.988 line:5% position:50% align:center size:92%\nLook at the lower right corner.\n\n00:00:04.458 --> 00:00:07.145 line:5% position:50% align:center size:92%\nThere’s someone whose face you can’t see.\n\n00:00:07.555 --> 00:00:10.815 line:5% position:50% align:center size:92%\nA green cloak is caught over his head.\n\n00:00:11.385 --> 00:00:13.742 line:5% position:50% align:center size:92%\nWhat’s he trying to do?\n\n00:00:15.412 --> 00:00:16.772 line:5% position:50% align:center size:92%\nLook just a little to the left.\n\n00:00:17.112 --> 00:00:21.149 line:5% position:50% align:center size:92%\nSomeone else is already on his knees,\nspreading a cloak across the road.\n\n00:00:21.989 --> 00:00:24.695 line:5% position:50% align:center size:92%\nNow look at the two of them together.\n\n00:00:25.585 --> 00:00:27.486 line:5% position:50% align:center size:92%\nPull it off. Lay it down.\n\n00:00:28.116 --> 00:00:31.921 line:5% position:50% align:center size:92%\nA single picture holds a\nwhole sequence of movement.\n\n00:00:33.361 --> 00:00:39.187 line:5% position:50% align:center size:92%\nOver seven centuries ago, the Italian painter\nGiotto painted this moment on a chapel wall.\n\n00:00:39.357 --> 00:00:42.210 line:5% position:50% align:center size:92%\nHe shows us the Entry into Jerusalem.\n\n00:00:44.400 --> 00:00:47.005 line:5% position:50% align:center size:92%\nLook how the crowd presses together at the gate.\n\n00:00:47.195 --> 00:00:52.496 line:5% position:50% align:center size:92%\nSome lean out in front. Others\npeer over their shoulders.\n\n00:00:53.046 --> 00:00:55.972 line:5% position:50% align:center size:92%\nTwo people have even climbed up into the trees.\n\n00:00:56.442 --> 00:00:59.733 line:5% position:50% align:center size:92%\nSee that hand on the left, gripping a branch?\n\n00:00:59.973 --> 00:01:05.055 line:5% position:50% align:center size:92%\nNow look at his waist. The folds of\nhis tunic pull towards a single point.\n\n00:01:05.575 --> 00:01:08.697 line:5% position:50% align:center size:92%\nYou can almost feel the\neffort it takes to hold on.\n\n00:01:09.637 --> 00:01:14.073 line:5% position:50% align:center size:92%\nBut follow the crowd’s gaze,\nand you’ll notice something.\n\n00:01:14.183 --> 00:01:18.480 line:5% position:50% align:center size:92%\nThe stillest figure is the very\nperson they’ve been waiting for.\n\n00:01:19.600 --> 00:01:23.264 line:5% position:50% align:center size:92%\nJesus lifts his right hand as if to bless them.\n\n00:01:23.884 --> 00:01:26.947 line:5% position:50% align:center size:92%\nBehind him, the disciples\nwalk shoulder to shoulder.\n\n00:01:27.387 --> 00:01:32.114 line:5% position:50% align:center size:92%\nBoth sides are crowded. Yet Giotto\nleaves an open space between them.\n\n00:01:32.754 --> 00:01:36.274 line:5% position:50% align:center size:92%\nInto that space steps a donkey, its head bowed.\n\n00:01:37.814 --> 00:01:40.452 line:5% position:50% align:center size:92%\nLuke records the disciples’ cry.\n\n00:01:40.722 --> 00:01:44.061 line:5% position:50% align:center size:92%\n“Blessed is the King who comes\nin the name of the Lord!”\n\n00:01:45.131 --> 00:01:50.802 line:5% position:50% align:center size:92%\nIf all you heard were those words, how\nwould you picture the king arriving?\n\n00:01:51.412 --> 00:01:55.034 line:5% position:50% align:center size:92%\nOn a tall warhorse at the head of an army?\n\n00:01:56.254 --> 00:01:57.873 line:5% position:50% align:center size:92%\nTake another look.\n\n00:01:58.903 --> 00:02:04.403 line:5% position:50% align:center size:92%\nA hoof is still in the air. The man on the\nground hasn’t yet drawn back his hands.\n\n00:02:05.443 --> 00:02:10.424 line:5% position:50% align:center size:92%\nThe prophet Zechariah describes a king\nwho comes humbly, riding on a donkey.\n\n00:02:12.064 --> 00:02:15.983 line:5% position:50% align:center size:92%\nSome in the crowd ask Jesus\nto silence his disciples.\n\n00:02:16.453 --> 00:02:22.085 line:5% position:50% align:center size:92%\nJesus answers, “If these were silent,\nthe very stones would cry out.”\n\n00:02:24.095 --> 00:02:27.816 line:5% position:50% align:center size:92%\nNow take a step back and\nlook at the whole painting.\n\n00:02:29.346 --> 00:02:31.181 line:5% position:50% align:center size:92%\nIf you were standing at the gate,\n\n00:02:31.651 --> 00:02:34.262 line:5% position:50% align:center size:92%\nhow would you welcome this King?\n\n"
+const vtt=URL.createObjectURL(new Blob([captions],{type:'text/vtt'}))
+let page=0,detail=0,reveal=false,timer=0,remaining=30,past=null,closeLayer=null
+const l=(z,e)=>LANG==='en'?e:z, both=(z,e)=>LANG==='both'?z+'<span class="eng" lang="en">'+e+'</span>':l(z,e)
+const btn=(a,txt,c='',add='')=>'<button type="button" data-do="'+a+'" class="'+c+'" '+add+'>'+txt+'</button>'
+const buttonLabel=(k,icon,z,e)=>btn(k,ico(icon),'turn','aria-label="'+l(z,e)+'"')
+function stopTimer(){clearInterval(timer);timer=0}
+function zoomTo(key){
+ let [x,y,s]=key,limit=p=>Math.min(0,Math.max(1-s,.5-p*s))
+ q('.g-window img').style.transform='translate('+limit(x)*100+'%,'+limit(y)*100+'%) scale('+s+')'
+}
+function panel(){
+ const verse='<div class="g-rule">'+ico('star',15)+'</div>',artTitle=l('进入耶路撒冷','Entry into Jerusalem')
+ const top=(txt)=>'<div class="over">'+txt+'</div>'
+ const actions=txt=>'<div class="actions">'+txt+'</div>'
+ const more=()=>btn('answer',(reveal?l('收起','Hide'):l('看看画里的线索','Show a clue'))+ico(reveal?'less':'more',16),'line','aria-expanded="'+reveal+'"')
+ if(page===0)return top('Giotto di Bondone')+'<h1>'+both('进入耶路撒冷','Entry into Jerusalem')+'</h1>'+(LANG==='both'?'':'<div class="ital" lang="it">Ingresso a Gerusalemme</div>')+verse+
+ '<p class="lead">'+both('城门外，有个人连脸都看不见。<br>他在忙什么？','At the city gate, one face is hidden.<br>What is he doing?')+'</p>'+
+ '<span class="g-meta">'+l('约 1305 年　·　湿壁画　·　意大利，帕多瓦','c. 1305　·　Fresco　·　Padua, Italy')+'</span>'+
+ actions(btn('watch',ico('play',16)+l('播放导赏','Play film')+'<span class="time">02:39</span>','gold')+btn('to1',l('先看原画','Look first')+ico('next'),'line'))
+ if(page===1)return top('02  /  Osservare')+'<h2>'+both('安静看画，三十秒。','Look quietly for 30 seconds.')+'</h2>'+verse+'<p>'+both('第一眼，你看到了哪里？现在再找一个刚才没注意到的细节。','Where did you look first? Now find something you missed the first time.')+'</p><p>'+both('时间到了，和身边的人分享一件你看见的事，和一种你感受到的心情。','When time is up, share one thing you saw and one feeling you had.')+'</p>'+actions(btn('timer',l('开始静观','Start timer'),'gold')+'<span class="g-clock" role="timer">0:30</span>'+btn('reset',ico('reset'),'','aria-label="'+l('重置','Reset')+'"'))
+ if(page===2){
+  let [pos,zh,en,question,eng,ans,ansEn]=details[detail]
+  return '<div class="group">'+details.map((d,i)=>btn('pick'+i,'<span style="background-position:'+d[0][0]*100+'% '+d[0][1]*100+'%"></span>','mini','aria-label="'+l(d[1],d[2])+'" title="'+l(d[1],d[2])+'" aria-pressed="'+(i===detail)+'"')).join('')+'</div>'+
+  top('0'+(detail+1)+' / 05　'+l(zh,en))+'<h2>'+both(question,eng)+'</h2>'+
+  (reveal?'<div class="answer"><p>'+both(ans,ansEn)+'</p></div>':'')+
+  actions(more()+btn('nextDetail',(detail===4?l('读经文','Scripture'):l('下一处','Next detail'))+ico('next'),'line'))
+ }
+ if(page===3)return top('Luca  19:38–40')+'<h2>'+both('他们在迎接怎样的王？','What kind of king is this?')+'</h2>'+verse+
+ '<blockquote>'+both('“奉主名来的王是应当称颂的！”','“Blessed is the King who comes in the name of the Lord!”')+'</blockquote><div class="g-cite">'+l('路加福音 19:38','Luke 19:38 · ESV')+'</div>'+
+ '<p>'+both('想象你站在城门口。听见有人喊“王来了”，你以为自己会看见什么？再看看画里的那头驴。','Imagine standing at the gate. Someone calls out, “The King is coming!” What do you expect to see? Now look at the donkey.')+'</p>'+
+ (reveal?'<div class="answer"><p>'+both('“谦谦和和地骑着驴。”','“Humble and mounted on a donkey.”')+'</p><span class="g-cite">'+l('撒迦利亚书 9:9','Zechariah 9:9 · ESV')+'</span><p>'+both('“若是他们闭口不说，这些石头必要呼叫起来。”','“If these were silent, the very stones would cry out.”')+'</p><span class="g-cite">'+l('路加福音 19:40','Luke 19:40 · ESV')+'</span></div>':'')+actions(btn('answer',(reveal?l('收起经文','Hide verses'):l('再读两节经文','Read two more verses'))+ico(reveal?'less':'more',16),'line','aria-expanded="'+reveal+'"'))
+ return top('Padova  /  1303–1305')+'<h2>'+both('乔托把时间画在墙上','Giotto paints time on a wall')+'</h2><div class="g-meta">'+l('乔托 · 约 1267–1337　｜　斯克罗维尼礼拜堂','Giotto di Bondone · c. 1267–1337 · Scrovegni Chapel')+'</div>'+
+ '<p>'+both('在意大利帕多瓦，乔托用一连串湿壁画讲述马利亚和耶稣的故事。走在礼拜堂里，观众每往前走几步，就来到故事的下一幕。','In Padua, Giotto painted a cycle of frescoes telling the stories of Mary and Jesus. As you walk through the chapel, each scene leads to the next.')+'</p>'+
+ '<p>'+both('只看这一幕，时间也在往前走。衣服刚刚脱下，驴蹄还没落地。要是请你来画一秒钟以后，你会先改动哪里？','Even within this one scene, time moves. A cloak slips off. A hoof hangs in the air. If you painted the next second, what would you change first?')+'</p>'+
+ actions(btn('to0',l('回到导赏','Back to film')+ico('next'),'line')+btn('leave',l('回到选关','All cards'),'line'))+
+ '<p class="credits">'+l('作品资料　','Sources　')+'<a target="_blank" rel="noopener noreferrer" href="https://cappelladegliscrovegni.it/index.php/it/la-cappella-di-giotto">'+l('礼拜堂官网','Chapel')+'</a>　·　<a target="_blank" rel="noopener noreferrer" href="https://www.wga.hu/html/g/giotto/padova/3christ/chris10.html">Web Gallery of Art</a></p>'
+}
+function render(keep=false){
+ let last=dlg.querySelector(':focus')?.dataset.do
+ if(!keep){stopTimer();remaining=30
+ dlg.dataset.lang=LANG;dlg.setAttribute('aria-label',l('世界名画 · 进入耶路撒冷','Art · Entry into Jerusalem'))
+ dlg.innerHTML='<div class="folio"><header><div class="g-brand">'+mark+l('世界名画','Art Gallery')+'<i>Giotto</i></div><div class="group"><div class="g-languages">'+[['zh','中文'],['en','EN'],['both','中/EN']].map(([k,s])=>btn('lang'+k,s,'','aria-pressed="'+(k===LANG)+'"')).join('')+'</div><span class="split"></span>'+btn('leave',ico('back',17)+l('选关','Cards'))+'</div></header>'+
+ '<main><div class="g-mount">'+btn('zoom','<span class="g-window"><img src="'+art+'" alt="'+l('乔托《进入耶路撒冷》。耶稣骑驴从左边走来，右侧城门外的人群俯身铺衣，树上有人攀折树枝。','Giotto, Entry into Jerusalem. Jesus rides in from the left. People spread cloaks by the gate, and two climb trees.')+'"></span><span class="g-expand">'+ico('zoom',18)+'</span>','g-panel','aria-label="'+l('放大原画','Enlarge fresco')+'"')+'</div><section class="g-text" aria-live="polite"></section></main>'+
+ '<footer><nav class="g-steps">'+pages.map(([z,e],i)=>btn('to'+i,'<i>0'+(i+1)+'</i>'+l(z,e),'',i===page?'aria-current="step"':'')).join('')+'</nav><div class="group">'+buttonLabel('prev','back','上一页','Previous')+buttonLabel('next','next',page===4?'回到选关':'下一页',page===4?'Back to cards':'Next')+'</div></footer></div>'
+ q('[data-do="prev"]').disabled=!page;dlg.scrollTop=0
+ }
+ let txt=q('.g-text');txt.classList.toggle('g-detail',page===2);txt.innerHTML=panel()
+ zoomTo(page===2?details[detail][0]:[.5,.5,1])
+ if(last)q('[data-do="'+last+'"]')?.focus({preventScroll:true})
+}
+function goto(n){if(n<0)return;if(n>4)return leave();page=n;reveal=false;detail=0;render()}
+function enter(){past=document.activeElement;page=detail=0;reveal=false;render();dlg.showModal();q('[data-do="watch"]').focus({preventScroll:true})}
+function leave(){if(closeLayer)closeLayer();stopTimer();dlg.close();dlg.innerHTML='';if(location.hash==='#giotto')history.replaceState(null,'',location.pathname+location.search);if(past?.isConnected)past.focus({preventScroll:true})}
+function drawTime(){
+ q('.g-clock').textContent='0:'+('0'+remaining).slice(-2)
+ q('[data-do="timer"]').textContent=timer?l('暂停','Pause'):remaining===0?l('再看一次','Again'):remaining<30?l('继续','Resume'):l('开始静观','Start timer')
+}
+function makeLayer(content,cls){
+ let before=document.activeElement,el=document.createElement('div')
+ el.className='g-overlay '+cls;el.innerHTML=content;el.setAttribute('role','region')
+ dlg.appendChild(el);q('.folio').inert=true
+ closeLayer=()=>{el.querySelector('video')?.pause();el.remove();q('.folio').inert=false;closeLayer=null;before?.focus({preventScroll:true})}
+ q('[data-do="dismiss"]').focus({preventScroll:true});return el
+}
+const dismiss=()=>btn('dismiss',ico('close')+l('关闭','Close'))
+function watch(){
+ const seek=[[0,'一件外衣','A cloak'],[33,'走进壁画','The fresco'],[69,'众人的目光','The gaze'],[97,'骑驴的王','The King']]
+ const el=makeLayer('<div class="g-tools"><b>'+l('进入耶路撒冷','Entry into Jerusalem')+'</b><div class="group">'+btn('cc','EN · CC','','aria-pressed="'+(LANG!=='zh')+'" aria-label="English captions"')+dismiss()+'</div></div>'+
+ '<video controls playsinline preload="metadata" poster="'+poster+'" src="'+film+'"><track kind="subtitles" label="English" srclang="en" src="'+vtt+'"></video>'+
+ '<div class="seek">'+seek.map(([s,z,e])=>btn('jump'+s,'<i>'+('0'+Math.floor(s/60)).slice(-2)+':'+('0'+Math.floor(s%60)).slice(-2)+'</i>'+l(z,e))).join('')+'</div>','cinema')
+ let v=el.querySelector('video');v.textTracks[0].mode=LANG==='zh'?'disabled':'showing'
+ v.textTracks.onchange=()=>el.querySelector('[data-do=cc]').setAttribute('aria-pressed',v.textTracks[0].mode==='showing')
+ v.onended=()=>{if(!document.fullscreenElement&&!v.webkitDisplayingFullscreen&&closeLayer){closeLayer();goto(1)}}
+ v.play().catch(()=>{})
+}
+function loupe(){
+ const el=makeLayer('<div class="g-tools"><b>'+l('原画','Fresco')+'</b><div class="group">'+buttonLabel('out','less','缩小','Zoom out')+'<span id="factor">100%</span>'+buttonLabel('in','more','放大','Zoom in')+btn('fit',ico('reset'),'','aria-label="'+l('复位','Reset')+'"')+dismiss()+'</div></div><div class="g-loupe"><img draggable="false" alt="'+l('进入耶路撒冷','Entry into Jerusalem')+'" src="'+art+'"></div><div class="hint">'+l('轻点或滚轮缩放，拖动画面查看细节。','Click or scroll to zoom. Drag to explore.')+'</div>','viewer')
+ let box=q('.g-loupe'),img=q('.g-loupe img'),s=1,X=0,Y=0,from=null
+ function zoom(n,a=0,b=0){
+  n=Math.min(6,Math.max(1,n));X=a+(X-a)*n/s;Y=b+(Y-b)*n/s;s=n
+  let w=box.clientWidth,h=box.clientHeight,scale=Math.min(w/2000,h/1882)*s
+  const clamp=(x,m)=>Math.sign(x)*Math.min(Math.abs(x),Math.max(0,m))
+  X=clamp(X,(scale*2000-w)/2);Y=clamp(Y,(scale*1882-h)/2)
+  img.style.transform='translate('+X+'px,'+Y+'px) scale('+s+')'
+  q('#factor').textContent=Math.round(100*s)+'%';box.classList.toggle('zooming',s>1)
+ }
+ let anchor=e=>{let r=box.getBoundingClientRect();return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]}
+ box.onwheel=e=>{e.preventDefault();zoom(s*Math.exp(-e.deltaY*.002),...anchor(e))}
+ box.onpointerdown=e=>{if(!e.isPrimary)return;box.setPointerCapture(e.pointerId);from=[e.clientX,e.clientY,X,Y]}
+ box.onpointermove=e=>{if(!from||!e.isPrimary)return;X=from[2]+e.clientX-from[0];Y=from[3]+e.clientY-from[1];zoom(s)}
+ box.onpointerup=e=>{if(!from||!e.isPrimary)return;if(Math.hypot(e.clientX-from[0],e.clientY-from[1])<5)zoom(s<1.5?2.25:s<3?4:1,...anchor(e));from=null}
+ box.onpointercancel=()=>from=null
+ el.adjust=k=>zoom(k==='in'?s*1.4:k==='out'?s/1.4:1)
+ if(page===2){let [px,py,f]=details[detail][0],w=Math.min(box.clientWidth,box.clientHeight*2000/1882);X=(.5-px)*w;Y=(.5-py)*w*1882/2000;zoom(f)}
+}
+dlg.onclick=e=>{
+ const a=e.target.closest('button')?.dataset.do;if(!a)return
+ if(a==='leave')leave()
+ else if(a.startsWith('lang')){setLang(a.slice(4));render()}
+ else if(a.startsWith('to'))goto(+a.slice(2))
+ else if(a==='prev'||a==='next')goto(page+(a==='prev'?-1:1))
+ else if(a==='answer'){reveal=!reveal;render(true)}
+ else if(a==='nextDetail'||a.startsWith('pick')){
+ detail=a==='nextDetail'?detail+1:+a.slice(4);if(detail>=5)return goto(3);reveal=false;render(true)
+ }
+ else if(a==='timer'){if(timer)stopTimer();else{if(!remaining)remaining=30;let end=Date.now()+remaining*1000;timer=setInterval(()=>{remaining=Math.max(0,Math.ceil((end-Date.now())/1000));if(!remaining)stopTimer();drawTime()},150)}drawTime()}
+ else if(a==='reset'){stopTimer();remaining=30;drawTime()}
+ else if(a==='zoom')loupe()
+ else if(a==='watch')watch()
+ else if(a==='dismiss')closeLayer()
+ else if(a.startsWith('jump')){let v=q('video');v.currentTime=+a.slice(4);v.play().catch(()=>{})}
+ else if(a==='cc'){let tr=q('video').textTracks[0];tr.mode=tr.mode==='showing'?'disabled':'showing'}
+ else if(['out','in','fit'].includes(a))q('.viewer').adjust(a)
+}
+dlg.oncancel=e=>{e.preventDefault();if(closeLayer)closeLayer();else leave()}
+window.addEventListener('keydown',e=>{
+ if(!dlg.open)return;e.stopImmediatePropagation()
+ if(closeLayer){if(q('.viewer')&&['+','=','-','0'].includes(e.key)){e.preventDefault();q('.viewer').adjust(e.key==='-'?'out':e.key==='0'?'fit':'in')}return}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goto(page+(e.key==='ArrowRight'?1:-1))}
+},true)
+if(location.hash==='#giotto')enter()
+window.addEventListener('hashchange',()=>{if(location.hash==='#giotto'&&!dlg.open)enter()})
+return enter
+}
+const enterFresco=giottoGallery()
+
 </script></body></html>
