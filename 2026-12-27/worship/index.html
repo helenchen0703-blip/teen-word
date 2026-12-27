@@ -146,7 +146,7 @@ function go(n){scene=n;$$('.tab').forEach(b=>b.classList.toggle('on',+b.dataset.
  $('footer').style.visibility=song?'visible':'hidden'}
 function view(w){cover.classList.toggle('show',w==='cover');lead.classList.toggle('show',w==='lead');ly.classList.toggle('show',w==='ly')}
 function marks(){$$('.mk').forEach(m=>m.remove());song.time.verses.forEach((v,i)=>{const m=document.createElement('div');m.className='mk';m.style.left=(v.start/song.time.dur*100)+'%';m.title='第 '+(i+1)+' 段';$('#prog').append(m)})}
-let vocal=true;const srcOf=()=>'assets/'+song.slug+(vocal?'-vocal':'')+'.m4a';
+let vocal=true;const srcOf=()=>'assets/'+song.slug+(vocal?'-vocal':'')+'.m4a'+(location.protocol==='file:'?'':'?v=3');
 function vlab(){$('#voc').textContent=vocal?'人声：开':'人声：关'}
 function setV(v){if(v===vocal)return;vocal=v;vlab();if(!song)return;const t=au.currentTime,was=!au.paused;au.src=srcOf();
  if(t>0)au.addEventListener('loadedmetadata',()=>{au.currentTime=t},{once:true});if(was)au.play().then(loop).catch(()=>{playing=false;$('#play').textContent='▶'})}
