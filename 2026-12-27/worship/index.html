@@ -49,6 +49,7 @@ body.en .en{font-size:clamp(24px,4.4vw,76px);font-style:normal;font-weight:700}
 .say .tag{display:inline-block;font-size:.75em;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:.05em .8em;margin-right:.6em;vertical-align:.1em}
 .say .e{display:block;font-size:.8em;opacity:.72;font-family:Georgia,serif;margin-top:.4em}
 .go{margin-top:1.8vh;font-size:clamp(18px,min(2vw,3vh),30px);font-weight:800;background:var(--gold);color:#1a1a2c;border:0;border-radius:99px;padding:.6em 1.6em;cursor:pointer}
+.go.alt{background:transparent;color:var(--gold);border:2px solid var(--gold)}
 .list{margin:1.8vh 0 0;display:grid;gap:1.2vh}
 .list button{display:flex;justify-content:space-between;align-items:baseline;gap:16px;text-align:left;width:100%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--ink);border-radius:16px;padding:1.3vh 20px;font:inherit;font-size:clamp(18px,min(2.1vw,3.3vh),34px);font-weight:700;cursor:pointer}
 .list button:hover{border-color:var(--gold)}
@@ -94,9 +95,10 @@ header,footer{transition:opacity .3s}
 <footer>
   <button class="play" id="play" aria-label="播放">▶</button>
   <div class="prog" id="prog"><div class="track"></div><div class="fill" id="fill"></div></div>
+  <button class="btn" id="voc" title="V">人声：开</button>
   <div class="time" id="time">0:00 / 0:00</div>
-  <div class="cred"><span id="cr"></span> · 钢琴编配：Teen 事工 · 钢琴音色：Salamander Grand Piano（Alexander Holm，CC BY 3.0）· 曲调与英文歌词为公版 · 中文歌词：Teen 事工译配</div>
-  <div class="keys">空格 播放/暂停 · ← → 上一屏/下一屏 · 1 2 3 换歌 · 0 封面 · N 带领词 · L 语言 · F 全屏</div>
+  <div class="cred"><span id="cr"></span> · 钢琴编配：Teen 事工 · 钢琴音色：Salamander Grand Piano（Alexander Holm，CC BY 3.0）· 曲调与英文歌词为公版 · 中文歌词：Teen 事工译配 · 人声：电脑合成</div>
+  <div class="keys">空格 播放/暂停 · ← → 上一屏/下一屏 · 1 2 3 换歌 · 0 封面 · V 人声开/关 · N 带领词 · L 语言 · F 全屏</div>
 </footer>
 </div>
 <audio id="au" preload="auto"></audio>
@@ -135,15 +137,19 @@ function pages(){const P=[];song.verses.forEach((_,v)=>song.pages.forEach((ls,p)
 let PG=[];
 function go(n){scene=n;$$('.tab').forEach(b=>b.classList.toggle('on',+b.dataset.go===n));$$('.sky').forEach((k,i)=>k.classList.toggle('on',i===n));
  au.pause();playing=false;$('#play').textContent='▶';
- if(n>=1&&n<=3){song=SONGS[n-1];PG=pages();au.src='assets/'+song.slug+'.m4a';au.currentTime=0;cur={v:-1,p:-1};marks();
+ if(n>=1&&n<=3){song=SONGS[n-1];PG=pages();au.src=srcOf();vlab();cur={v:-1,p:-1};marks();
   $('#cr').textContent=song.title+' '+song.en+' · '+song.credit;
-  const L=LEAD[n];lead.innerHTML=`<h1>${song.title}<small>${song.en}</small></h1><div class="scr">${L.scr}<b>${L.ref}</b><em>${L.en}</em></div><div class="say"><span class="tag">带领</span>${L.say}<span class="e">${L.e}</span></div><button class="go" id="goBtn">▶ 开始唱</button>`;
-  $('#goBtn').onclick=toggle;view('lead');paint()}
+  const L=LEAD[n];lead.innerHTML=`<h1>${song.title}<small>${song.en}</small></h1><div class="scr">${L.scr}<b>${L.ref}</b><em>${L.en}</em></div><div class="say"><span class="tag">带领</span>${L.say}<span class="e">${L.e}</span></div><button class="go" id="goBtn">▶ 有人声领唱</button> <button class="go alt" id="goPno">▶ 只放伴奏</button>`;
+  $('#goBtn').onclick=()=>{setV(true);toggle()};$('#goPno').onclick=()=>{setV(false);toggle()};view('lead');paint()}
  else if(n===4){song=null;$('#cr').textContent='';const L=LEAD[4];lead.innerHTML=`<h1>主啊，我愿你来<small>Come, Lord Jesus</small></h1><div class="scr">${L.scr}<b>${L.ref}</b><em>${L.en}</em></div><div class="say">${L.say}<span class="e">${L.e}</span></div>`;view('lead')}
  else{song=null;$('#cr').textContent='';view('cover')}
  $('footer').style.visibility=song?'visible':'hidden'}
 function view(w){cover.classList.toggle('show',w==='cover');lead.classList.toggle('show',w==='lead');ly.classList.toggle('show',w==='ly')}
 function marks(){$$('.mk').forEach(m=>m.remove());song.time.verses.forEach((v,i)=>{const m=document.createElement('div');m.className='mk';m.style.left=(v.start/song.time.dur*100)+'%';m.title='第 '+(i+1)+' 段';$('#prog').append(m)})}
+let vocal=true;const srcOf=()=>'assets/'+song.slug+(vocal?'-vocal':'')+'.m4a';
+function vlab(){$('#voc').textContent=vocal?'人声：开':'人声：关'}
+function setV(v){if(v===vocal)return;vocal=v;vlab();if(!song)return;const t=au.currentTime,was=!au.paused;au.src=srcOf();
+ if(t>0)au.addEventListener('loadedmetadata',()=>{au.currentTime=t},{once:true});if(was)au.play().then(loop).catch(()=>{playing=false;$('#play').textContent='▶'})}
 function toggle(){if(!song)return;if(au.paused){au.play().catch(()=>{playing=false;$('#play').textContent='▶'});playing=true;$('#play').textContent='❚❚';view('ly');loop()}else{au.pause();playing=false;$('#play').textContent='▶'}}
 const LEADT=1.1;
 function paint(){if(!song)return;const t=au.currentTime,D=song.time.dur;
@@ -160,7 +166,7 @@ au.addEventListener('ended',()=>{playing=false;$('#play').textContent='▶';cons
 function step(d){if(!song)return;const t=au.currentTime;let k=0;for(let i=0;i<PG.length;i++)if(t>=PG[i].t-LEADT-.05)k=i;
  if(d>0){if(k<PG.length-1)au.currentTime=Math.max(0,PG[k+1].t-LEADT)}else{const here=t-(PG[k].t-LEADT);au.currentTime=k===0&&here<1.5?0:Math.max(0,PG[here>1.5?k:Math.max(0,k-1)].t-LEADT)}
  if(!ly.classList.contains('show'))view('ly');paint()}
-$('#play').onclick=toggle;
+$('#play').onclick=toggle;$('#voc').onclick=()=>setV(!vocal);
 $('#prog').onclick=e=>{const r=$('#prog').getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*song.time.dur;if(!ly.classList.contains('show'))view('ly');paint()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
 const LG=['both','zh','en'],LN={both:'中 / EN 对照',zh:'只看中文',en:'English only'};let lg=0;
@@ -168,8 +174,8 @@ function lang(){lg=(lg+1)%3;document.body.classList.remove(...LG);document.body.
 $('#lang').onclick=lang;
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
 $('#fs').onclick=fs;
-addEventListener('keydown',e=>{const k=e.key;if(k===' '){e.preventDefault();toggle()}else if(k==='ArrowRight'){song?step(1):go(Math.min(4,scene+1))}else if(k==='ArrowLeft'){song?step(-1):go(Math.max(0,scene-1))}
- else if('01234'.includes(k)&&k.length===1)go(+k);else if(k==='l'||k==='L')lang();else if(k==='f'||k==='F')fs();else if(k==='n'||k==='N'){if(song)view(lead.classList.contains('show')?'ly':'lead')}});
+addEventListener('keydown',e=>{const k=e.key;if(k===' '){e.preventDefault();document.activeElement?.blur?.();toggle()}else if(k==='ArrowRight'){song?step(1):go(Math.min(4,scene+1))}else if(k==='ArrowLeft'){song?step(-1):go(Math.max(0,scene-1))}
+ else if('01234'.includes(k)&&k.length===1)go(+k);else if(k==='l'||k==='L')lang();else if(k==='f'||k==='F')fs();else if(k==='v'||k==='V')setV(!vocal);else if(k==='n'||k==='N'){if(song)view(lead.classList.contains('show')?'ly':'lead')}});
 let idle=0;function wake(){document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(playing)document.body.classList.add('idle')},3500)}
 ['mousemove','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake));wake();
 window.__dbg={go,paint,au,PG:()=>PG};
